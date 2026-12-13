@@ -1,0 +1,6 @@
+{
+  "name": "morocco-2027-villa-vote",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@upstash/redis": "^1.34.0" }
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morocco 2027 villa vote</title>
+<meta name="description" content="A shared voting page for a family's shortlist of seven Marrakech holiday villas. Each villa card shows price, rating, reviews, distance to the Medina, heated pool, baths and kid-friendly features, with thumbs up and thumbs down buttons, live vote counts and a comment thread where people leave their name and a note. Majorelle blue and saffron, card layout that works on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0d1230);--card:light-dark(#fff,#151b44);--ink:light-dark(#141832,#eef0fb);--mute:light-dark(#5b6180,#a5abcf);--line:light-dark(#e2e5f0,#262e66);--blue:#1d3fbb;--sun:#f2a900;--up:light-dark(#137a3c,#5fd38e);--down:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:36px 16px 40px;position:relative;overflow:hidden}
+header .in{max-width:1240px;margin:auto;position:relative}
+header h1{font-size:clamp(32px,6vw,52px);max-width:16ch}
+header p{margin:10px 0 0;opacity:.9;max-width:60ch}
+header .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+header .meta span{background:rgba(255,255,255,.14);border-radius:99px;padding:5px 12px;font-size:14px}
+header svg.arch{position:absolute;right:-40px;top:-20px;width:min(420px,60vw);opacity:.16}
+#status{max-width:1240px;margin:16px auto 0;padding:0 16px}
+#status:has(div:empty){display:none}
+#status div{background:var(--sun);color:#1a1400;border-radius:12px;padding:12px 16px;font-size:15px}
+#status div:empty{display:none}
+</style>
+<header>
+  <svg class="arch" viewBox="0 0 200 240" aria-hidden="true"><path d="M20 240V110C20 50 60 14 100 4c40 10 80 46 80 106v130" fill="none" stroke="#fff" stroke-width="10"/><path d="M50 240V120c0-40 22-66 50-76 28 10 50 36 50 76v120" fill="none" stroke="#f2a900" stroke-width="8"/><circle cx="100" cy="96" r="10" fill="#f2a900"/></svg>
+  <div class="in">
+    <h1>Which Marrakech villa should we book?</h1>
+    <p>Seven villas from our Airbnb wishlist, ranked. Give each a thumbs up or down and leave a comment. Everyone sees the same totals. One vote per villa per device.</p>
+    <div class="meta"><span>27 Mar – 1 Apr 2027</span><span>6 adults · 4 children · 1 infant</span><span>Prices are Airbnb totals for the stay</span></div>
+  </div>
+</header>
+<section id="status"><div id="note">Loading votes…</div></section>
+
+<style>
+main{max-width:1240px;margin:32px auto 48px;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.top h2{font-size:24px}
+.sort{display:inline-flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:100%}
+.sort span{align-self:center;padding:0 8px 0 6px;font-size:14px;color:var(--mute);white-space:nowrap}
+.sort button{border:0;background:transparent;color:var(--ink);border-radius:9px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.sort button:hover{background:var(--bg)}
+.sort button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:480px){.top{flex-direction:column;align-items:stretch}.sort{display:flex}.sort span{display:none}.sort button{flex:1;padding:8px 6px}}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.skip{opacity:.86}
+.card.pick{border:2px solid var(--blue)}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.rk{flex:none;width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 18px Outfit,sans-serif}
+.skip .rk{background:var(--line);color:var(--mute);font-size:12px}
+.hd h3{font-size:20px}
+.tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--blue)}
+:root:not([data-theme=light]) .tag{color:light-dark(var(--blue),#9fb3ff)}
+.skip .tag{color:var(--mute)}
+.price{margin-left:auto;text-align:right;font:700 20px Outfit,sans-serif;white-space:nowrap}
+.price small{display:block;font:400 12px Inter,sans-serif;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-size:16px}
+.stats span{font-size:13px;color:var(--mute)}
+.yes{color:var(--up)}.no{color:var(--down)}
+.txt{font-size:15px;margin:0}
+.txt.m{color:var(--mute)}
+.card a.ab{color:var(--blue);font-weight:600;font-size:15px}
+:root:not([data-theme=light]) .card a.ab{color:light-dark(var(--blue),#9fb3ff)}
+.votes{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.vb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.vb svg{width:20px;height:20px}
+.vb.up[aria-pressed=true]{background:var(--up);border-color:var(--up);color:#fff}
+.vb.dn[aria-pressed=true]{background:var(--down);border-color:var(--down);color:#fff}
+.vb:disabled{cursor:not-allowed;opacity:.6}
+.score{margin-left:auto;font-size:14px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.cl{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.cl li{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}
+.cl .who{font-weight:600}
+.cl .when{color:var(--mute);font-size:13px;margin-left:6px}
+.cl .del{float:right;border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;min-height:24px}
+.cl p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cf{display:flex;flex-direction:column;gap:8px}
+.cf input,.cf textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.cf textarea{min-height:70px;resize:vertical}
+.cf button{align-self:flex-start;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.cf button:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--down);font-size:14px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 32px;border-top:1px solid var(--line);max-width:1240px;margin:0 auto}
+footer p{margin:2px 0}
+footer strong{color:var(--ink);font-weight:600}
+</style>
+<main>
+  <div class="top">
+    <h2>The shortlist</h2>
+    <div class="sort" role="group" aria-label="Sort villas"><span>Sort by</span>
+      <button type="button" data-s="rank" aria-pressed="true">Our ranking</button>
+      <button type="button" data-s="votes" aria-pressed="false">Most liked</button>
+      <button type="button" data-s="price" aria-pressed="false">Cheapest</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</main>
+<footer><p>Created by <strong>Utsav Arora</strong></p><p>&copy; 2026 Utsav Arora. All rights reserved.</p></footer>
+
+<script>
+{
+const V=[
+ {id:"akhdar",rank:1,name:"Villa Akhdar n°4",tag:"Top pick",price:1950,rating:4.96,reviews:161,km:13.5,heated:true,baths:3,sleeps:10,kids:"Playground, crib, high chair",notes:"Most reviews by far, Superhost, and 41 reviews call it perfect for families. Only 3 baths for 10 people.",url:"https://www.airbnb.com/rooms/27156389"},
+ {id:"amelkis",rank:2,name:"Amelkis Luxury Villa on golf course",tag:"Best location",price:1851,rating:4.94,reviews:16,km:6.9,heated:true,baths:5,sleeps:10,kids:"Pool floaties, family-praised",notes:"Location rated 4.9 in a quiet golf area. Breakfast mentioned in reviews.",url:"https://www.airbnb.com/rooms/1041152077707885539"},
+ {id:"heated",rank:3,name:"Private Villa • Heated Pool • Breakfast",tag:"Breakfast included",price:1659,rating:4.92,reviews:39,km:11.3,heated:true,baths:5.5,sleeps:10,kids:"High chair, travel crib",notes:"Huge heated infinity pool and breakfast included. Reviews are split on the location.",url:"https://www.airbnb.com/rooms/36334488"},
+ {id:"zitouna",rank:4,name:"Villa Zitouna (Amelkis)",tag:"Cheapest & closest",price:1619,rating:5.0,reviews:6,km:5.3,heated:false,baths:6,sleeps:10,kids:"Not noted",notes:"Cheapest and closest to the Medina, but only 6 reviews and the pool isn't listed as heated.",url:"https://www.airbnb.com/rooms/1689997951253671471"},
+ {id:"dais",rank:5,name:"Villa Daïs",tag:"Skip: furthest out",price:1857,rating:4.96,reviews:28,km:19.3,heated:false,baths:4,sleeps:10,kids:"Travel crib",notes:"Lovely reviews but the furthest from town.",url:"https://www.airbnb.com/rooms/930274802541040340"},
+ {id:"marrevia",rank:6,name:"Villa Marrevia",tag:"Skip: weak location",price:1773,rating:4.92,reviews:13,km:8.3,heated:true,baths:6,sleeps:11,kids:"Toys, high chair",notes:"Location score only 4.0.",url:"https://www.airbnb.com/rooms/1697348585446249642"},
+ {id:"exceptional",rank:7,name:"Exceptional Villa • Private Pool & Garden",tag:"Skip: too few baths",price:1919,rating:4.73,reviews:48,km:6.2,heated:false,baths:1.5,sleeps:12,kids:"Playground, crib",notes:"Only 1.5 baths for up to 12 people, and the lowest rating.",url:"https://www.airbnb.com/rooms/3132827"}
+];
+const UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v11H3V10h4Zm0 0 4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18 21H7"/></svg>';
+const DN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M17 14V3h4v11h-4Zm0 0-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 6 3h11"/></svg>';
+const eur=n=>'€'+n.toLocaleString('en-GB');
+const $=s=>document.querySelector(s);
+const list=$('#list'),note=$('#note');
+list.innerHTML=V.map(v=>`<article class="card${v.rank>4?' skip':''}${v.rank===1?' pick':''}" id="c-${v.id}" data-id="${v.id}">
+ <div class="hd"><div class="rk">${v.rank>4?'Skip':v.rank}</div><div><h3>${v.name}</h3><span class="tag">${v.tag}</span></div><div class="price">${eur(v.price)}<small>total</small></div></div>
+ <div class="stats">
+  <div><b>★ ${v.rating.toFixed(2)}</b><span>${v.reviews} reviews</span></div>
+  <div><b>${v.km} km</b><span>to Medina</span></div>
+  <div><b class="${v.heated?'yes':'no'}">${v.heated?'Yes':'No'}</b><span>heated pool</span></div>
+  <div><b>${v.baths}</b><span>baths</span></div>
+  <div><b>${v.sleeps}</b><span>sleeps</span></div>
+  <div><b>${eur(Math.round(v.price/5))}</b><span>per night</span></div>
+ </div>
+ <p class="txt"><strong>For kids:</strong> ${v.kids}</p>
+ <p class="txt m">${v.notes}</p>
+ <a class="ab" href="${v.url}" target="_blank" rel="noopener">See it on Airbnb ↗</a>
+ <div class="votes">
+  <button type="button" class="vb up" data-v="1" aria-pressed="false" disabled aria-label="Thumbs up">${UP}<span class="n">0</span></button>
+  <button type="button" class="vb dn" data-v="-1" aria-pressed="false" disabled aria-label="Thumbs down">${DN}<span class="n">0</span></button>
+  <span class="score"></span>
+ </div>
+ <details><summary>Comments (<span class="cc">0</span>)</summary>
+  <ul class="cl"></ul>
+  <form class="cf"><input name="who" placeholder="Your name" maxlength="40" required autocomplete="name"><textarea name="msg" placeholder="What do you think?" maxlength="1000" required></textarea><button type="submit" disabled>Post comment</button><span class="err" aria-live="polite"></span></form>
+ </details>
+</article>`).join('');
+
+let tally={},mine={},comments=[],me=null,canWrite=false,sort='rank',busy=false;
+const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return'just now';if(d<3600)return Math.floor(d/60)+' min ago';if(d<86400)return Math.floor(d/3600)+' h ago';return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+let savedName='';try{savedName=localStorage.getItem('villaName')||''}catch(e){}
+document.querySelectorAll('input[name=who]').forEach(i=>i.value=savedName);
+
+function paintVotes(){
+ for(const v of V){
+  const c=document.getElementById('c-'+v.id),t=tally[v.id]||{u:0,d:0};
+  const [u,d]=c.querySelectorAll('.vb');
+  u.querySelector('.n').textContent=t.u;d.querySelector('.n').textContent=t.d;
+  u.setAttribute('aria-pressed',mine[v.id]===1);d.setAttribute('aria-pressed',mine[v.id]===-1);
+  u.disabled=d.disabled=!canWrite;
+  const s=t.u-t.d;c.querySelector('.score').textContent=(t.u+t.d)?`Net ${s>0?'+':''}${s}`:'No votes yet';
+ }
+ if(sort==='votes')order();
+}
+function paintComments(){
+ for(const v of V){
+  const c=document.getElementById('c-'+v.id),ul=c.querySelector('.cl');
+  const mineC=comments.filter(x=>x.villa===v.id);
+  c.querySelector('.cc').textContent=mineC.length;
+  ul.replaceChildren(...mineC.map(x=>{
+   const li=document.createElement('li');
+   const w=document.createElement('span');w.className='who';w.textContent=x.name||'Someone';
+   const t=document.createElement('span');t.className='when';t.textContent=ago(x.ts||0);
+   li.append(w,t);
+   if(me&&x.uid===me){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Delete';b.dataset.cid=x.id;li.prepend(b)}
+   const p=document.createElement('p');p.textContent=x.text||'';li.append(p);return li}));
+  c.querySelector('.cf button').disabled=!canWrite;
+ }
+}
+function order(){
+ const score=id=>{const t=tally[id]||{u:0,d:0};return t.u-t.d};
+ const s=[...V].sort(sort==='price'?(a,b)=>a.price-b.price:sort==='votes'?(a,b)=>score(b.id)-score(a.id)||a.rank-b.rank:(a,b)=>a.rank-b.rank);
+ s.forEach(v=>list.append(document.getElementById('c-'+v.id)));
+}
+document.querySelector('.sort').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;sort=b.dataset.s;
+ document.querySelectorAll('.sort button').forEach(x=>x.setAttribute('aria-pressed',x===b));order();
+});
+
+(async()=>{
+ let vid='';try{vid=localStorage.getItem('villaVoter')||''}catch(e){}
+ if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('villaVoter',vid)}catch(e){}}
+ me=vid;canWrite=true;paintVotes();paintComments();
+ const apply=d=>{tally=d.tally||{};mine=d.mine||{};comments=(d.comments||[]).map(x=>({id:String(x.id),villa:String(x.villa||''),name:String(x.name||''),text:String(x.text||''),ts:Number(x.ts)||0,uid:x.mine?me:''}));paintVotes();paintComments()};
+ async function load(){try{const r=await fetch('/api/state?voter='+encodeURIComponent(me),{cache:'no-store'});if(!r.ok)throw 0;apply(await r.json());note.textContent=''}catch(e){note.textContent='Can’t reach the shared votes right now. Retrying…'}}
+ async function post(body){const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,voter:me})});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'failed');apply(await r.json())}
+ await load();setInterval(()=>{if(!document.hidden&&!busy)load()},8000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+ list.addEventListener('click',async e=>{
+  const vb=e.target.closest('.vb');
+  if(vb&&!busy){
+   const id=vb.closest('.card').dataset.id,n=+vb.dataset.v,cur=mine[id],nv=cur===n?0:n;
+   const t=tally[id]=tally[id]||{u:0,d:0};if(cur===1)t.u--;if(cur===-1)t.d--;if(nv===1)t.u++;if(nv===-1)t.d++;
+   mine={...mine};if(nv)mine[id]=nv;else delete mine[id];paintVotes();busy=true;
+   try{await post({action:'vote',villa:id,v:nv})}catch(err){note.textContent='That vote didn’t save. Please try again.';load()}
+   busy=false;return;
+  }
+  const del=e.target.closest('.del');
+  if(del){del.disabled=true;try{await post({action:'delete',id:del.dataset.cid})}catch(err){del.disabled=false}}
+ });
+ list.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,c=f.closest('.card'),err=f.querySelector('.err'),btn=f.querySelector('button');
+  const name=f.who.value.trim(),text=f.msg.value.trim();if(!name||!text)return;
+  btn.disabled=true;err.textContent='';
+  try{await post({action:'comment',villa:c.dataset.id,name,text});f.msg.value='';try{localStorage.setItem('villaName',name)}catch(x){}
+   document.querySelectorAll('input[name=who]').forEach(i=>{if(!i.value)i.value=name})}
+  catch(x){err.textContent='Couldn’t post. Please try again.'}
+  btn.disabled=false;
+ });
+})();
+}
+</script>
+</body>
+</html>
