@@ -1,11 +1,26 @@
-# Morocco 2027 villa vote
+# Marrakech 2027 trip hub
 
-Public voting page for the Marrakech villa shortlist: thumbs up/down and named comments per villa, shared by everyone with the link.
+A shared planning site for the Marrakech family trip (27 Mar – 1 Apr 2027). Everyone with the link sees the same data.
 
-- `index.html` – the page
-- `api/state.js` – Vercel function storing votes and comments in Upstash Redis (free tier)
+Sections (one page, switched with the tabs at the top):
+
+- **Overview** – countdown, leading villa, checklist progress, latest updates and a day-by-day summary
+- **Villa vote** – thumbs up/down and comments on the seven shortlisted villas
+- **Itinerary** – plans for each day of the trip, with time, place (links to Google Maps) and notes
+- **Updates** – important messages for the group; anyone can pin, only the author can delete
+- **Checklist** – shared to-dos by category, with who's on each one and a progress bar
+
+Files:
+
+- `index.html` – the whole front end
+- `api/state.js` – Vercel function for villa votes and comments
+- `api/trip.js` – Vercel function for itinerary, updates and checklist
+
+Both functions store data in Upstash Redis (free tier). People are identified by a random ID saved in their browser plus the name they type in; there are no accounts.
 
 ## Deploy
 1. In Terminal: `cd` into this folder and run `npx vercel --prod` (log in when asked, accept the defaults).
 2. In the Vercel dashboard open the project → Storage → Create Database → Upstash (Redis), free plan → connect it to this project.
 3. Run `npx vercel --prod` once more so the site picks up the database.
+
+If the Vercel project is connected to this GitHub repo (Settings → Git), every push to `main` deploys automatically.
