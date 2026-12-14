@@ -5,7 +5,9 @@ const redis = new Redis({
   token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
 });
 
-const MAX_ITEMS = 400;
+const MAX_ITEMS = 1000;
+const CURRENCIES = ['EUR', 'MAD'];
+const SPLITS = ['equal', 'shares', 'exact'];
 const DAYS = ['2027-03-27', '2027-03-28', '2027-03-29', '2027-03-30', '2027-03-31', '2027-04-01'];
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -37,7 +39,39 @@ const SHAPES = {
     const cat = str(x.cat, 30).replace(/\s+/g, ' ');
     return { text, cat: cat || 'Other', who: str(x.who, 40), done: !!x.done };
   },
+  members: (x) => {
+    const name = str(x.name, 40).replace(/\s+/g, ' ');
+    return name ? { name } : null;
+  },
+  // Amounts are whole cents in the expense's own currency; rate is how many of
+  // that currency make one euro. A payment is money from paidBy to the one key in parts.
+  expenses: (x) => {
+    const type = x.type === 'payment' ? 'payment' : 'expense';
+    const amount = Math.round(Number(x.amount));
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 1e8) return null;
+    const currency = CURRENCIES.includes(x.currency) ? x.currency : 'EUR';
+    const rate = currency === 'EUR' ? 1 : Number(x.rate);
+    if (!(rate > 0 && rate < 10000)) return null;
+    if (!validId(x.paidBy)) return null;
+    const split = type === 'payment' ? 'exact' : SPLITS.includes(x.split) ? x.split : 'equal';
+    const parts = {};
+    const raw = x.parts && typeof x.parts === 'object' ? Object.entries(x.parts).slice(0, 60) : [];
+    for (const [k, v] of raw) {
+      const n = Number(v);
+      if (!validId(k) || !Number.isFinite(n) || n <= 0 || n > 1e8) continue;
+      parts[k] = split === 'shares' ? Math.round(n * 100) / 100 : Math.round(n);
+    }
+    const keys = Object.keys(parts);
+    if (!keys.length) return null;
+    if (type === 'payment' && (keys.length !== 1 || keys[0] === x.paidBy)) return null;
+    if (split === 'exact' && keys.reduce((t, k) => t + parts[k], 0) !== amount) return null;
+    const title = str(x.title, 120);
+    if (type === 'expense' && !title) return null;
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(x.date || '') ? x.date : '';
+    return { type, title, amount, currency, rate, paidBy: x.paidBy, split, parts, date, notes: str(x.notes, 500), deleted: !!x.deleted };
+  },
 };
+const QUIET = ['pinned', 'done', 'deleted']; // changing these is not an edit of the content
 const KINDS = Object.keys(SHAPES);
 
 async function state(voter) {
@@ -82,8 +116,7 @@ export default async function handler(req, res) {
       let rec;
       if (prev) {
         rec = { ...prev, ...shaped };
-        // Pinning or ticking off is not an edit of the content.
-        if (Object.keys(shaped).some((k) => k !== 'pinned' && k !== 'done' && shaped[k] !== prev[k])) {
+        if (Object.keys(shaped).some((k) => !QUIET.includes(k) && JSON.stringify(shaped[k]) !== JSON.stringify(prev[k]))) {
           rec.editedBy = name || 'Someone';
           rec.editedTs = now;
         }
@@ -98,7 +131,13 @@ export default async function handler(req, res) {
       const prev = parse(await redis.hget(key, item.id));
       if (prev) {
         if (b.kind === 'messages' && prev.voter !== b.voter) return res.status(403).json({ error: 'owner' });
-        await redis.hdel(key, item.id);
+        if (b.kind === 'expenses') {
+          // Expenses are never really deleted, so everyone can see and restore them.
+          const rec = { ...prev, deleted: true, deletedBy: name || 'Someone', deletedTs: Date.now() };
+          await redis.hset(key, { [prev.id]: JSON.stringify(rec) });
+        } else {
+          await redis.hdel(key, item.id);
+        }
       }
     } else {
       return res.status(400).json({ error: 'action' });

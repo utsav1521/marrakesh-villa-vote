@@ -98,7 +98,7 @@ textarea.in{min-height:84px;resize:vertical}
 .count span{font-size:13px;opacity:.85}
 .hero svg.arch{position:absolute;right:-30px;top:-40px;width:340px;opacity:.12;pointer-events:none}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.count{justify-self:start;display:flex;gap:10px;align-items:baseline;padding:12px 18px}.count b{font-size:36px}}
-.stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
 .stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 .stat .k{font-size:13px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:8px}
@@ -225,8 +225,75 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .emptyp h3{font-size:19px}
 .emptyp p{color:var(--mute);max-width:50ch;margin:8px auto 18px}
 
+/* Expenses */
+.exhead{display:flex;gap:8px;flex-wrap:wrap}
+.exsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:16px;margin-bottom:20px}
+.exsum .stat{cursor:default}
+.exsum .stat:hover{transform:none;border-color:var(--line)}
+.exsum .v{font-size:24px}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.exgrid>div{display:grid;gap:20px}
+@media(max-width:900px){.exgrid{grid-template-columns:1fr}}
+.owe{list-style:none;margin:0;padding:0}
+.owe li{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.owe li:first-child{border-top:0;padding-top:0}
+.owe .w2{flex:1;min-width:150px;font-size:15px}
+.owe .w2 b{font-weight:600}
+.owe .amt{font:700 17px Outfit,sans-serif}
+.bal{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bal .brow{display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.bal .brow span:first-child{font-weight:600}
+.bbar{height:6px;background:var(--soft);border-radius:99px;position:relative;overflow:hidden;margin-top:6px}
+.bbar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.bbar .bp{background:var(--up);left:50%}.bbar .bn{background:var(--down);right:50%}
+.mlist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mchip{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-radius:99px;padding:4px 10px 4px 4px;font-size:14px;font-weight:600}
+.mchip .av{width:24px;height:24px;font-size:10.5px}
+.mchip button{border:0;background:none;color:var(--mute);cursor:pointer;padding:0 0 0 2px;font-size:13px}
+.mchip button:hover{color:var(--down)}
+.madd{display:flex;gap:8px}
+.madd .in{flex:1}
+.exitems{margin-top:4px}
+.ex{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.ex:first-child{border-top:0;padding-top:0}
+.ex .d{width:46px;height:46px;border-radius:11px;background:var(--soft);display:grid;place-items:center;text-align:center;line-height:1}
+.ex .d small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ex .d b{font:700 17px Outfit,sans-serif}
+.ex.pay .d{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
+.ex h4{font-size:16px}
+.ex p{margin:4px 0 0;font-size:14px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.ex .meta b{color:var(--ink);font-weight:600}
+.ex .r{text-align:right;white-space:nowrap}
+.ex .r b{display:block;font:700 17px Outfit,sans-serif}
+.ex .r small{display:block;font-size:12.5px;color:var(--mute)}
+.ex .r small.you{color:var(--blue-ink);font-weight:600}
+.ex .foot{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-top:4px}
+.ex .foot .link{padding:2px 6px}
+.ex details{border:0;padding:0;margin-top:4px}
+.ex summary{min-height:0;font-size:13.5px;color:var(--blue-ink);font-weight:600}
+.ex details ul{list-style:none;margin:6px 0 0;padding:8px 12px;background:var(--soft);border-radius:10px;font-size:14px}
+.ex details li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.exdel{margin-top:16px}
+.exdel summary{font-size:14px;color:var(--mute)}
+.exdel ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:14px}
+.exdel li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mute)}
+.exdel li s{color:var(--ink)}
+.parts{display:grid;gap:2px;max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px}
+.prow{display:flex;align-items:center;gap:10px;padding:5px 8px;font-size:15px;border-radius:8px;cursor:pointer}
+.prow:hover{background:var(--soft)}
+.prow .nm{flex:1}
+.prow input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.prow .in{width:100px;min-height:36px;padding:6px 8px;flex:none}
+.prow .amt{color:var(--mute);font-size:13.5px;min-width:78px;text-align:right}
+.psum{font-size:13.5px;color:var(--mute);margin-top:-6px}
+.psum.bad{color:var(--down)}
+.row3{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:12px}
+@media(max-width:480px){.row3{grid-template-columns:1fr 1fr}.row3>:last-child{grid-column:1/-1}}
+.seg.full{display:flex}.seg.full button{flex:1;padding:7px 8px}
+
 /* Dialogs */
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.3)}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 24px 64px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(10,14,40,.5)}
 dialog form{padding:24px;display:grid;gap:14px}
 dialog h2{font-size:21px}
@@ -250,6 +317,7 @@ footer strong{color:var(--ink);font-weight:600}
    <a href="#overview" data-v="overview">Overview</a>
    <a href="#villas" data-v="villas">Villa vote</a>
    <a href="#itinerary" data-v="itinerary">Itinerary</a>
+   <a href="#expenses" data-v="expenses">Expenses</a>
    <a href="#updates" data-v="updates">Updates <span class="ct" id="ctUpd" hidden></span></a>
    <a href="#checklist" data-v="checklist">Checklist <span class="ct" id="ctChk" hidden></span></a>
   </nav>
@@ -278,6 +346,7 @@ footer strong{color:var(--ink);font-weight:600}
   <a class="stat" href="#itinerary"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Itinerary</span><span class="v" id="ovItin">0 plans</span><span class="s" id="ovItinS">Nothing planned yet</span></a>
   <a class="stat" href="#checklist"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Checklist</span><span class="v" id="ovChk">0 of 0 done</span><div class="prog"><i id="ovChkBar" style="width:0"></i></div></a>
   <a class="stat" href="#updates"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span>Updates</span><span class="v" id="ovUpd">0 updates</span><span class="s" id="ovUpdS">Nothing posted yet</span></a>
+  <a class="stat" href="#expenses"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 9.5v.01M18 15.5v.01"/></svg></span>Expenses</span><span class="v" id="ovExp">€0.00 spent</span><span class="s" id="ovExpS">No expenses yet</span></a>
  </div>
 
  <div class="cols">
@@ -348,6 +417,35 @@ footer strong{color:var(--ink);font-weight:600}
  </div>
  <div id="ckList"></div>
 </section>
+
+<!-- Expenses -->
+<section class="view" id="v-expenses" hidden>
+ <div class="phead">
+  <div><h1>Expenses</h1><p>Add what you pay for the group and see who owes whom. Every change shows who made it, and deleted expenses stay visible and can be restored.</p></div>
+  <div class="exhead"><button type="button" class="btn ghost" data-addpay>Record a payment</button><button type="button" class="btn" data-addexp>+ Add expense</button></div>
+ </div>
+ <div class="exsum">
+  <div class="stat"><span class="k">Total spent</span><span class="v" id="exTotal">€0.00</span><span class="s" id="exTotalS">No expenses yet</span></div>
+  <div class="stat"><span class="k">Your balance</span><span class="v" id="exMe">–</span><span class="s" id="exMeS">Add yourself as a member to see this</span></div>
+  <div class="stat"><span class="k">Payments to settle up</span><span class="v" id="exNeed">0</span><span class="s" id="exNeedS">Everyone is settled up</span></div>
+ </div>
+ <div class="exgrid">
+  <div>
+   <section class="panel"><div class="ph"><h2>Who owes whom</h2></div><ul class="owe" id="exOwe"></ul></section>
+   <section class="panel"><div class="ph"><h2>All expenses</h2></div><div class="exitems" id="exList"></div>
+    <details class="exdel" id="exDeleted" hidden><summary>Deleted (<span id="exDelCount">0</span>)</summary><ul id="exDelList"></ul></details>
+   </section>
+  </div>
+  <div>
+   <section class="panel"><div class="ph"><h2>Balances</h2></div><ul class="bal" id="exBal"></ul></section>
+   <section class="panel"><div class="ph"><h2>Members</h2></div>
+    <div class="mlist" id="exMembers"></div>
+    <form class="madd" id="mForm"><input class="in" name="name" id="mName" maxlength="40" required placeholder="Name or family, e.g. Sara's family" aria-label="New member"><button class="btn" type="submit">Add</button></form>
+    <p class="meta" style="margin:10px 0 0">Tip: add a family as one member and split by shares, e.g. 4 shares for a family of four.</p>
+   </section>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer><div class="wrap"><p>Created by <strong>Utsav Arora</strong></p><p>&copy; 2026 Utsav Arora. All rights reserved.</p></div></footer>
@@ -360,6 +458,50 @@ footer strong{color:var(--ink);font-weight:600}
   <p>It's shown next to the things you post, so everyone knows who added what. It's saved on this device only.</p>
   <input class="in" name="nm" maxlength="40" required autocomplete="name" placeholder="Your name">
   <div class="dact"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgExp">
+ <form method="dialog">
+  <h2 id="expH">Add expense</h2>
+  <div><label class="lbl" for="eTitle">Description</label><input class="in" id="eTitle" name="title" maxlength="120" required placeholder="e.g. Villa deposit, dinner at Nomad"></div>
+  <div class="row3">
+   <div><label class="lbl" for="eAmt">Amount</label><input class="in" id="eAmt" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></div>
+   <div><label class="lbl" for="eCur">Currency</label><select class="in" id="eCur" name="currency"><option value="EUR">€ EUR</option><option value="MAD">MAD</option></select></div>
+   <div class="ratebox"><label class="lbl" for="eRate">1 € = … MAD</label><input class="in" id="eRate" name="rate" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="row2">
+   <div><label class="lbl" for="ePaid">Paid by</label><select class="in" id="ePaid" name="paidBy"></select></div>
+   <div><label class="lbl" for="eDate">Date</label><input class="in" id="eDate" name="date" type="date"></div>
+  </div>
+  <div><span class="lbl">Split</span><div class="seg full" id="expSplit" role="group" aria-label="How to split"><button type="button" data-sp="equal">Equally</button><button type="button" data-sp="shares">By shares</button><button type="button" data-sp="exact">Exact amounts</button></div></div>
+  <div class="parts" id="expParts"></div>
+  <div class="psum" id="expSum" aria-live="polite"></div>
+  <div><label class="lbl" for="eNotes">Notes (optional)</label><textarea class="in" id="eNotes" name="notes" maxlength="500" placeholder="Receipt details, what it covered…"></textarea></div>
+  <span class="err" aria-live="polite"></span>
+  <div class="dact"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save expense</button></div>
+ </form>
+</dialog>
+
+<dialog id="dlgPay">
+ <form method="dialog">
+  <h2 id="payH">Record a payment</h2>
+  <p>Use this when someone pays someone back, so the balances update.</p>
+  <div class="row2">
+   <div><label class="lbl" for="pFrom">From</label><select class="in" id="pFrom" name="from"></select></div>
+   <div><label class="lbl" for="pTo">To</label><select class="in" id="pTo" name="to"></select></div>
+  </div>
+  <div class="row3">
+   <div><label class="lbl" for="pAmt">Amount</label><input class="in" id="pAmt" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></div>
+   <div><label class="lbl" for="pCur">Currency</label><select class="in" id="pCur" name="currency"><option value="EUR">€ EUR</option><option value="MAD">MAD</option></select></div>
+   <div class="ratebox"><label class="lbl" for="pRate">1 € = … MAD</label><input class="in" id="pRate" name="rate" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="row2">
+   <div><label class="lbl" for="pDate">Date</label><input class="in" id="pDate" name="date" type="date"></div>
+   <div><label class="lbl" for="pNotes">Note (optional)</label><input class="in" id="pNotes" name="notes" maxlength="500" placeholder="e.g. Bank transfer"></div>
+  </div>
+  <span class="err" aria-live="polite"></span>
+  <div class="dact"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" value="ok">Save payment</button></div>
  </form>
 </dialog>
 
@@ -415,12 +557,13 @@ const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const initials=s=>s.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const col=n=>`hsl(${hue(n)} 50% 45%)`;
 const maps=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p+', Marrakech');
 
 let me=store.get('villaVoter');
 if(!/^[A-Za-z0-9-]{6,64}$/.test(me)){me=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();store.set('villaVoter',me)}
 let myName=store.get('villaName');
-const S={tally:{},mine:{},comments:[],itinerary:[],messages:[],checklist:[]};
+const S={tally:{},mine:{},comments:[],itinerary:[],messages:[],checklist:[],members:[],expenses:[]};
 let busy=0,sort='rank',ckFilter='all';
 const sig={};const changed=(k,v)=>{const s=JSON.stringify(v);if(sig[k]===s)return false;sig[k]=s;return true};
 
@@ -429,12 +572,12 @@ const statusEl=$('#status');
 function status(msg){statusEl.firstElementChild.textContent=msg;statusEl.hidden=!msg}
 function paintMe(){
  $('#meName').textContent=myName||'Add your name';
- const av=$('#meAv');av.textContent=myName?initials(myName):'?';av.style.background=myName?`hsl(${hue(myName)} 50% 45%)`:'';
+ const av=$('#meAv');av.textContent=myName?initials(myName):'?';av.style.background=myName?col(myName):'';
 }
-function openDialog(dlg){return new Promise(res=>{dlg.returnValue='';dlg.showModal();dlg.addEventListener('close',()=>res(dlg.returnValue==='ok'),{once:true})})}
+function openDialog(dlg){return new Promise(res=>{if(dlg.open||$('dialog[open]'))return res(false);dlg.returnValue='';dlg.showModal();dlg.addEventListener('close',()=>res(dlg.returnValue==='ok'),{once:true})})}
 async function askName(){
  const dlg=$('#dlgName'),f=$('form',dlg);f.nm.value=myName;
- if(await openDialog(dlg)){const v=f.nm.value.trim().slice(0,40);if(v){myName=v;store.set('villaName',v);paintMe();renderChecklist(true)}}
+ if(await openDialog(dlg)){const v=f.nm.value.trim().slice(0,40);if(v){myName=v;store.set('villaName',v);paintMe();renderChecklist();renderExpenses();renderOverview()}}
  return myName||null;
 }
 const ensureName=async()=>myName||await askName();
@@ -459,11 +602,12 @@ function applyVotes(d){
 }
 function applyTrip(d){
  const norm=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.id==='string');
- S.itinerary=norm(d.itinerary);S.messages=norm(d.messages);S.checklist=norm(d.checklist);
+ S.itinerary=norm(d.itinerary);S.messages=norm(d.messages);S.checklist=norm(d.checklist);S.members=norm(d.members);S.expenses=norm(d.expenses);
  let any=false;
  if(changed('itin',S.itinerary)){renderItin();any=true}
  if(changed('msgs',S.messages)){renderMsgs();any=true}
  if(changed('chk',S.checklist)){renderChecklist();any=true}
+ if(changed('exp',[S.members,S.expenses])){renderExpenses();any=true}
  if(any){renderOverview();renderNames()}
 }
 async function load(){
@@ -476,7 +620,7 @@ async function load(){
 const fail=msg=>e=>{status(msg);load()};
 
 /* ---------- Routing ---------- */
-const VIEWS=['overview','villas','itinerary','updates','checklist'];
+const VIEWS=['overview','villas','itinerary','expenses','updates','checklist'];
 let cur='';
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
@@ -508,6 +652,11 @@ function renderOverview(){
  const pins=S.messages.filter(x=>x.pinned).length;
  $('#ovUpd').textContent=plural(S.messages.length,'update');
  $('#ovUpdS').textContent=S.messages.length?(pins?`${pins} pinned as important`:'None pinned'):'Nothing posted yet';
+
+ const exs=activeEx().filter(e=>e.type==='expense'),meX=meMember();
+ $('#ovExp').textContent=money(exs.reduce((t,e)=>t+eurShares(e).total,0)/100)+' spent';
+ if(meX&&exs.length){const b=balances()[meX.id]||0;$('#ovExpS').textContent=b>0.004?`You get back ${money(b)}`:b<-0.004?`You owe ${money(-b)}`:'You\u2019re settled up'}
+ else $('#ovExpS').textContent=exs.length?plural(exs.length,'expense'):'No expenses yet';
 
  const msgs=sortMsgs(S.messages).slice(0,4);
  $('#ovMsgs').innerHTML=msgs.length?msgs.map(m=>`<li>${m.pinned?'<span class="badge">Important</span> ':''}<span class="t">${esc(m.title||m.text.split('\n')[0])}</span>${m.title?`<p>${esc(m.text)}</p>`:''}<div class="meta">${esc(m.by)} · ${ago(m.ts)}</div></li>`).join(''):'<li><p class="empty">No updates yet. Post booking confirmations, flight times or anything everyone should know.</p></li>';
@@ -705,13 +854,222 @@ $('#ckList').addEventListener('click',async e=>{
  if(d){const x=S.checklist.find(i=>i.id===d.dataset.cdel);if(x&&confirm(`Remove “${x.text}” from the checklist?`)){try{await tripPost({kind:'checklist',action:'remove',item:{id:x.id}})}catch(err){fail('Couldn’t remove that item.')()}}}
 });
 
+/* ---------- Expenses ---------- */
+const money=v=>(Math.abs(v)<0.005?0:v).toLocaleString('en-GB',{style:'currency',currency:'EUR'});
+const inCur=(c,cur)=>cur==='MAD'?(c/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+' MAD':money(c/100);
+const toCents=v=>{const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?Math.round(n*100):NaN};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const sortedMembers=()=>[...S.members].sort((a,b)=>a.name.localeCompare(b.name));
+const mName=id=>(S.members.find(m=>m.id===id)||{}).name||'Removed member';
+const meMember=()=>myName?S.members.find(m=>ckey(m.name)===ckey(myName)):null;
+const activeEx=()=>S.expenses.filter(e=>!e.deleted);
+// Each person's part of an expense, in cents of its own currency. Leftover cents go to the largest fractions.
+function shareOf(e){
+ const ids=Object.keys(e.parts||{}),out={};
+ if(e.split==='exact'){ids.forEach(k=>out[k]=e.parts[k]);return out}
+ const w=ids.map(k=>e.split==='equal'?1:e.parts[k]),W=w.reduce((a,b)=>a+b,0);if(!W)return out;
+ let given=0;const rows=ids.map((k,i)=>{const r=e.amount*w[i]/W,f=Math.floor(r);given+=f;return{k,f,rem:r-f}});
+ let left=e.amount-given;
+ rows.sort((a,b)=>b.rem-a.rem||a.k.localeCompare(b.k)).forEach(r=>{out[r.k]=r.f+(left>0?1:0);left--});
+ return out;
+}
+// The expense and each person's part in whole euro cents. Dirham amounts are converted so the
+// parts still add up exactly to the converted total, which keeps every balance to the cent.
+function eurShares(e){
+ const sh=shareOf(e);if(e.currency!=='MAD')return{total:e.amount,sh};
+ const total=Math.round(e.amount/e.rate);let given=0;
+ const rows=Object.keys(sh).map(k=>{const x=sh[k]/e.rate,f=Math.floor(x);given+=f;return{k,f,rem:x-f}});
+ let left=total-given;const out={};
+ rows.sort((a,b)=>b.rem-a.rem||a.k.localeCompare(b.k)).forEach(r=>{out[r.k]=r.f+(left>0?1:0);left--});
+ return{total,sh:out};
+}
+// Positive balance: the group owes this person. Negative: they owe the group. In euros.
+function balances(){
+ const bal={};S.members.forEach(m=>bal[m.id]=0);
+ for(const e of activeEx()){
+  const {total,sh}=eurShares(e);
+  bal[e.paidBy]=(bal[e.paidBy]||0)+total;
+  for(const [k,c] of Object.entries(sh))bal[k]=(bal[k]||0)-c;
+ }
+ for(const k in bal)bal[k]/=100;
+ return bal;
+}
+// Fewest transfers: repeatedly match whoever owes most with whoever is owed most.
+function settlements(bal){
+ const cr=[],db=[];
+ for(const [k,v] of Object.entries(bal)){const c=Math.round(v*100);if(c>0)cr.push({k,c});else if(c<0)db.push({k,c:-c})}
+ cr.sort((a,b)=>b.c-a.c);db.sort((a,b)=>b.c-a.c);
+ const out=[];let i=0,j=0;
+ while(i<db.length&&j<cr.length){const x=Math.min(db[i].c,cr[j].c);if(x>0)out.push({from:db[i].k,to:cr[j].k,c:x});db[i].c-=x;cr[j].c-=x;if(!db[i].c)i++;if(!cr[j].c)j++}
+ return out;
+}
+function exRow(e){
+ const d=e.date?dDate(e.date):new Date(e.ts),sh=shareOf(e),me=meMember(),n=Object.keys(sh).length;
+ const box=`<span class="d"><span><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small><b>${d.getDate()}</b></span></span>`;
+ let head,sub='',detail='';
+ if(e.type==='payment'){
+  head=`${esc(mName(e.paidBy))} paid ${esc(mName(Object.keys(e.parts)[0]))}`;sub='Payment';
+ }else{
+  head=esc(e.title);
+  sub=`Paid by <b>${esc(mName(e.paidBy))}</b> · ${e.split==='equal'?`split equally between ${n}`:e.split==='shares'?`split by shares between ${n}`:`exact amounts for ${n}`}`;
+  detail=`<details><summary>Breakdown</summary><ul>${Object.entries(sh).sort((a,b)=>mName(a[0]).localeCompare(mName(b[0]))).map(([k,c])=>`<li><span>${esc(mName(k))}${e.split==='shares'?` <span class="meta">(${e.parts[k]} ${e.parts[k]===1?'share':'shares'})</span>`:''}</span><span>${inCur(c,e.currency)}</span></li>`).join('')}</ul></details>`;
+ }
+ const mine=me&&e.type==='expense'&&sh[me.id]?`<small class="you">your share ${money(eurShares(e).sh[me.id]/100)}</small>`:'';
+ const right=`<b>${inCur(e.amount,e.currency)}</b>${e.currency==='MAD'?`<small>≈ ${money(eurShares(e).total/100)} at ${e.rate}</small>`:''}${mine}`;
+ return `<div class="ex${e.type==='payment'?' pay':''}">${box}<div><h4>${head}</h4><div class="meta">${sub}</div>${e.notes?`<p>${esc(e.notes)}</p>`:''}${detail}<div class="foot meta">Added by ${esc(e.by)}${e.editedBy?` · edited by ${esc(e.editedBy)}`:''}<button type="button" class="link" data-exedit="${esc(e.id)}">Edit</button><button type="button" class="link danger" data-exdel="${esc(e.id)}">Delete</button></div></div><div class="r">${right}</div></div>`;
+}
+function renderExpenses(){
+ const ms=sortedMembers(),act=activeEx(),exs=act.filter(e=>e.type==='expense'),bal=balances(),me=meMember();
+ const spent=exs.reduce((t,e)=>t+eurShares(e).total,0)/100;
+ $('#exTotal').textContent=money(spent);
+ $('#exTotalS').textContent=exs.length?`${plural(exs.length,'expense')}${ms.length?` · ${money(spent/ms.length)} per member`:''}`:'No expenses yet';
+ if(me){const b=bal[me.id]||0;const el=$('#exMe');el.textContent=b>0.004?money(b):b<-0.004?money(-b):money(0);el.className='v '+(b>0.004?'pos':b<-0.004?'neg':'');$('#exMeS').textContent=b>0.004?'The group owes you':b<-0.004?'You owe the group':'You’re settled up'}
+ else{$('#exMe').textContent='–';$('#exMe').className='v';$('#exMeS').textContent=myName?`No member called “${myName}” yet`:'Add your name to see this'}
+ const tr=settlements(bal);
+ $('#exNeed').textContent=tr.length;$('#exNeedS').textContent=tr.length?`Total ${money(tr.reduce((t,x)=>t+x.c,0)/100)} to move`:'Everyone is settled up';
+ $('#exOwe').innerHTML=ms.length<2?'<li><p class="empty">Add at least two members to start splitting costs.</p></li>'
+  :tr.length?tr.map(t=>`<li><span class="av" style="background:${col(mName(t.from))}">${esc(initials(mName(t.from)))}</span><span class="w2"><b>${esc(mName(t.from))}</b> pays <b>${esc(mName(t.to))}</b></span><span class="amt">${money(t.c/100)}</span><button type="button" class="btn ghost sm" data-settle="${esc(t.from)}|${esc(t.to)}|${t.c}">Record payment</button></li>`).join('')
+  :'<li><p class="empty">Everyone is settled up.</p></li>';
+ const max=Math.max(0.01,...ms.map(m=>Math.abs(bal[m.id]||0)));
+ $('#exBal').innerHTML=ms.length?ms.map(m=>{const v=bal[m.id]||0,w=Math.abs(v)/max*50;
+  return `<li><div class="brow"><span>${esc(m.name)}</span><span class="${v>0.004?'pos':v<-0.004?'neg':'meta'}">${v>0.004?'gets back '+money(v):v<-0.004?'owes '+money(-v):'settled up'}</span></div><div class="bbar"><i class="${v>=0?'bp':'bn'}" style="width:${w}%"></i></div></li>`}).join(''):'<li><p class="empty">No members yet.</p></li>';
+ const used=new Set();act.forEach(e=>{used.add(e.paidBy);Object.keys(e.parts).forEach(k=>used.add(k))});
+ $('#exMembers').innerHTML=ms.length?ms.map(m=>`<span class="mchip"><span class="av" style="background:${col(m.name)}">${esc(initials(m.name))}</span>${esc(m.name)}${used.has(m.id)?'':`<button type="button" data-mrm="${esc(m.id)}" aria-label="Remove ${esc(m.name)}" title="Remove">✕</button>`}</span>`).join(''):'<p class="empty">No one yet. Add each person or family who shares costs.</p>';
+ const list=[...act].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.ts-a.ts);
+ $('#exList').innerHTML=list.length?list.map(exRow).join(''):'<p class="empty">No expenses yet. Use “Add expense” to record the first one.</p>';
+ const del=S.expenses.filter(e=>e.deleted).sort((a,b)=>(b.deletedTs||0)-(a.deletedTs||0));
+ $('#exDeleted').hidden=!del.length;$('#exDelCount').textContent=del.length;
+ $('#exDelList').innerHTML=del.map(e=>`<li><s>${esc(e.type==='payment'?`${mName(e.paidBy)} paid ${mName(Object.keys(e.parts)[0])}`:e.title)}</s> ${inCur(e.amount,e.currency)} · deleted by ${esc(e.deletedBy||'someone')} ${e.deletedTs?ago(e.deletedTs):''}<button type="button" class="link" data-exrestore="${esc(e.id)}">Restore</button></li>`).join('');
+}
+
+const dlgExp=$('#dlgExp'),fx=$('form',dlgExp),dlgPay=$('#dlgPay'),fp=$('form',dlgPay);
+let exEdit=null,exSplit='equal',payEdit=null;
+const madRate=()=>store.get('madRate')||'10.8';
+const memberOpts=()=>sortedMembers().map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+const syncRate=f=>{$('.ratebox',f).style.visibility=f.currency.value==='MAD'?'visible':'hidden'};
+function readParts(){
+ const p={};
+ $$('#expParts [data-m]').forEach(i=>{const k=i.dataset.m;
+  if(exSplit==='equal'){if(i.checked)p[k]=1}
+  else if(exSplit==='shares'){const n=Number(i.value);if(n>0)p[k]=Math.round(n*100)/100}
+  else{const c=toCents(i.value);if(c>0)p[k]=c}});
+ return p;
+}
+function drawParts(pre){
+ $('#expParts').innerHTML=sortedMembers().map(m=>{const v=pre[m.id],id=esc(m.id),nm=esc(m.name);
+  if(exSplit==='equal')return `<label class="prow"><input type="checkbox" data-m="${id}"${v?' checked':''}><span class="nm">${nm}</span><span class="amt"></span></label>`;
+  if(exSplit==='shares')return `<label class="prow"><span class="nm">${nm}</span><span class="amt"></span><input class="in" type="number" min="0" step="0.5" data-m="${id}" value="${v||0}" aria-label="Shares for ${nm}"></label>`;
+  return `<label class="prow"><span class="nm">${nm}</span><input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-m="${id}" value="${v?(v/100).toFixed(2):''}" placeholder="0.00" aria-label="Amount for ${nm}"></label>`}).join('');
+ updateParts();
+}
+function updateParts(){
+ const amt=toCents(fx.amount.value),parts=readParts(),cur=fx.currency.value,n=Object.keys(parts).length;
+ const sh=amt>0&&n&&exSplit!=='exact'?shareOf({amount:amt,split:exSplit,parts}):{};
+ $$('#expParts .prow').forEach(r=>{const a=$('.amt',r);if(a)a.textContent=sh[$('[data-m]',r).dataset.m]!=null?inCur(sh[$('[data-m]',r).dataset.m],cur):''});
+ const sum=$('#expSum');let msg='',bad=false;
+ if(!n)msg='Choose who this expense is for.',bad=true;
+ else if(exSplit==='exact'){const left=(amt||0)-Object.values(parts).reduce((a,b)=>a+b,0);msg=left===0?'Adds up to the total.':left>0?`${inCur(left,cur)} still to assign.`:`${inCur(-left,cur)} more than the total.`;bad=left!==0}
+ else msg=`Split between ${plural(n,'member')}${exSplit==='shares'?` (${Object.values(parts).reduce((a,b)=>a+b,0)} shares)`:''}.`;
+ sum.textContent=msg;sum.classList.toggle('bad',bad);
+}
+function setSplit(sp,pre){exSplit=sp;$$('#expSplit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===sp));drawParts(pre)}
+$('#expSplit').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.dataset.sp===exSplit)return;
+ const amt=toCents(fx.amount.value),parts=readParts(),pre={};
+ if(b.dataset.sp==='exact'&&amt>0&&Object.keys(parts).length)Object.assign(pre,shareOf({amount:amt,split:exSplit,parts}));
+ else Object.keys(parts).forEach(k=>pre[k]=exSplit==='shares'&&b.dataset.sp==='shares'?parts[k]:1);
+ setSplit(b.dataset.sp,pre);
+});
+$('#expParts').addEventListener('input',updateParts);$('#expParts').addEventListener('change',updateParts);
+fx.amount.addEventListener('input',updateParts);
+fx.currency.addEventListener('change',()=>{syncRate(fx);updateParts()});
+fp.currency.addEventListener('change',()=>syncRate(fp));
+fx.addEventListener('submit',e=>{
+ const err=$('.err',fx),amt=toCents(fx.amount.value),parts=readParts();let m='';
+ if(!(amt>0))m='Enter an amount.';
+ else if(fx.currency.value==='MAD'&&!(Number(fx.rate.value)>0))m='Enter the exchange rate.';
+ else if(!Object.keys(parts).length)m='Choose who this expense is for.';
+ else if(exSplit==='exact'&&Object.values(parts).reduce((a,b)=>a+b,0)!==amt)m='The amounts must add up to the total.';
+ err.textContent=m;if(m)e.preventDefault();
+});
+fp.addEventListener('submit',e=>{
+ const err=$('.err',fp);let m='';
+ if(fp.from.value===fp.to.value)m='Choose two different people.';
+ else if(!(toCents(fp.amount.value)>0))m='Enter an amount.';
+ else if(fp.currency.value==='MAD'&&!(Number(fp.rate.value)>0))m='Enter the exchange rate.';
+ err.textContent=m;if(m)e.preventDefault();
+});
+async function needMembers(n){
+ if(S.members.length>=n)return true;
+ alert(n>1?'Add at least two members first (in the Members box).':'Add the people who share costs first (in the Members box).');
+ location.hash='expenses';$('#mName').focus();return false;
+}
+async function openExpense(e){
+ if(!await needMembers(1)||!await ensureName())return;
+ exEdit=e||null;$('#expH').textContent=e?'Edit expense':'Add expense';
+ fx.title.value=e?e.title:'';fx.amount.value=e?(e.amount/100).toFixed(2):'';
+ fx.currency.value=e?e.currency:'EUR';fx.rate.value=e&&e.currency==='MAD'?e.rate:madRate();syncRate(fx);
+ fx.paidBy.innerHTML=memberOpts();fx.paidBy.value=e?e.paidBy:(meMember()||sortedMembers()[0]).id;
+ fx.date.value=e?e.date:today();fx.notes.value=e?e.notes:'';$('.err',fx).textContent='';
+ const pre={};if(e)Object.assign(pre,e.parts);else S.members.forEach(m=>pre[m.id]=1);
+ setSplit(e?e.split:'equal',pre);
+ if(!await openDialog(dlgExp))return;
+ const item={type:'expense',title:fx.title.value,amount:toCents(fx.amount.value),currency:fx.currency.value,rate:fx.currency.value==='MAD'?Number(fx.rate.value):1,paidBy:fx.paidBy.value,split:exSplit,parts:readParts(),date:fx.date.value,notes:fx.notes.value};
+ if(item.currency==='MAD')store.set('madRate',fx.rate.value);
+ if(exEdit)item.id=exEdit.id;
+ try{await tripPost({kind:'expenses',action:'save',item})}catch(x){fail('That expense didn’t save. Please try again.')()}
+}
+async function openPayment(p){
+ if(!await needMembers(2)||!await ensureName())return;
+ payEdit=p&&p.id?p:null;$('#payH').textContent=payEdit?'Edit payment':'Record a payment';
+ fp.from.innerHTML=fp.to.innerHTML=memberOpts();
+ const ms=sortedMembers(),me=meMember();
+ fp.from.value=p?.from||(me||ms[0]).id;fp.to.value=p?.to||(ms.find(m=>m.id!==fp.from.value)||ms[0]).id;
+ fp.amount.value=p?.c?(p.c/100).toFixed(2):'';fp.currency.value=p?.currency||'EUR';fp.rate.value=p?.rate&&p.currency==='MAD'?p.rate:madRate();syncRate(fp);
+ fp.date.value=p?.date||today();fp.notes.value=p?.notes||'';$('.err',fp).textContent='';
+ if(!await openDialog(dlgPay))return;
+ const amount=toCents(fp.amount.value);
+ const item={type:'payment',title:'',amount,currency:fp.currency.value,rate:fp.currency.value==='MAD'?Number(fp.rate.value):1,paidBy:fp.from.value,split:'exact',parts:{[fp.to.value]:amount},date:fp.date.value,notes:fp.notes.value};
+ if(item.currency==='MAD')store.set('madRate',fp.rate.value);
+ if(payEdit)item.id=payEdit.id;
+ try{await tripPost({kind:'expenses',action:'save',item})}catch(x){fail('That payment didn’t save. Please try again.')()}
+}
+$('#v-expenses').addEventListener('click',async e=>{
+ const t=e.target;
+ if(t.closest('[data-addexp]'))return openExpense();
+ if(t.closest('[data-addpay]'))return openPayment();
+ const st=t.closest('[data-settle]');
+ if(st){const [from,to,c]=st.dataset.settle.split('|');return openPayment({from,to,c:+c})}
+ const ed=t.closest('[data-exedit]');
+ if(ed){const x=S.expenses.find(i=>i.id===ed.dataset.exedit);if(!x)return;
+  if(x.type==='payment')return openPayment({id:x.id,from:x.paidBy,to:Object.keys(x.parts)[0],c:x.amount,currency:x.currency,rate:x.rate,date:x.date,notes:x.notes});
+  return openExpense(x)}
+ const dl=t.closest('[data-exdel]');
+ if(dl){const x=S.expenses.find(i=>i.id===dl.dataset.exdel);
+  if(x&&confirm(`Delete “${x.type==='payment'?'this payment':x.title}”? It moves to Deleted at the bottom of the list, where anyone can restore it.`)){
+   if(!await ensureName())return;try{await tripPost({kind:'expenses',action:'remove',item:{id:x.id}})}catch(err){fail('Couldn’t delete that.')()}}
+  return}
+ const rs=t.closest('[data-exrestore]');
+ if(rs){try{await tripPost({kind:'expenses',action:'save',item:{id:rs.dataset.exrestore,deleted:false}})}catch(err){fail('Couldn’t restore that.')()}return}
+ const rm=t.closest('[data-mrm]');
+ if(rm){const m=S.members.find(i=>i.id===rm.dataset.mrm);if(m&&confirm(`Remove ${m.name} from the members?`)){try{await tripPost({kind:'members',action:'remove',item:{id:m.id}})}catch(err){fail('Couldn’t remove that member.')()}}}
+});
+$('#mForm').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,name=f.name.value.trim().replace(/\s+/g,' ');if(!name)return;
+ if(S.members.some(m=>ckey(m.name)===ckey(name))){alert(`${name} is already a member.`);return}
+ if(!await ensureName())return;
+ const btn=$('button',f);btn.disabled=true;
+ try{await tripPost({kind:'members',action:'save',item:{name}});f.reset();f.name.focus()}catch(x){fail('Couldn’t add that member.')()}
+ btn.disabled=false;
+});
+
 function renderNames(){
  const n=new Set([myName,...S.comments.map(x=>x.name),...S.messages.map(x=>x.by),...S.itinerary.map(x=>x.by),...S.checklist.flatMap(x=>[x.by,x.who])].filter(Boolean));
  $('#names').innerHTML=[...n].sort().map(x=>`<option value="${esc(x)}">`).join('');
 }
 
 /* ---------- Start ---------- */
-paintMe();route();renderVillas();renderItin();renderMsgs();renderChecklist();renderOverview();
+paintMe();route();renderVillas();renderItin();renderMsgs();renderChecklist();renderExpenses();renderOverview();
 load();
 setInterval(()=>{if(!document.hidden&&!busy&&!$('dialog[open]'))load()},10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});

@@ -7,6 +7,7 @@ Sections (one page, switched with the tabs at the top):
 - **Overview** – countdown, leading villa, checklist progress, latest updates and a day-by-day summary
 - **Villa vote** – thumbs up/down and comments on the seven shortlisted villas
 - **Itinerary** – plans for each day of the trip, with time, place (links to Google Maps) and notes
+- **Expenses** – Splitwise-style cost sharing: members (people or families), expenses in € or MAD split equally, by shares or by exact amounts, balances, the fewest payments to settle up, and a Deleted list that anyone can restore from
 - **Updates** – important messages for the group; anyone can pin, only the author can delete
 - **Checklist** – shared to-dos by category, with who's on each one and a progress bar
 
@@ -14,7 +15,7 @@ Files:
 
 - `index.html` – the whole front end
 - `api/state.js` – Vercel function for villa votes and comments
-- `api/trip.js` – Vercel function for itinerary, updates and checklist
+- `api/trip.js` – Vercel function for itinerary, updates, checklist, expense members and expenses
 
 Both functions store data in Upstash Redis (free tier). People are identified by a random ID saved in their browser plus the name they type in; there are no accounts.
 
