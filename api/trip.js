@@ -7,7 +7,6 @@ const redis = new Redis({
 
 const MAX_ITEMS = 400;
 const DAYS = ['2027-03-27', '2027-03-28', '2027-03-29', '2027-03-30', '2027-03-31', '2027-04-01'];
-const CATS = ['Bookings', 'Documents', 'Money', 'Packing', 'Kids', 'Other'];
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const validVoter = (v) => typeof v === 'string' && /^[A-Za-z0-9-]{6,64}$/.test(v);
@@ -35,7 +34,8 @@ const SHAPES = {
   checklist: (x) => {
     const text = str(x.text, 200);
     if (!text) return null;
-    return { text, cat: CATS.includes(x.cat) ? x.cat : 'Other', who: str(x.who, 40), done: !!x.done };
+    const cat = str(x.cat, 30).replace(/\s+/g, ' ');
+    return { text, cat: cat || 'Other', who: str(x.who, 40), done: !!x.done };
   },
 };
 const KINDS = Object.keys(SHAPES);

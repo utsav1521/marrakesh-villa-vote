@@ -639,8 +639,28 @@ $('#msgs').addEventListener('click',async e=>{
 });
 
 /* ---------- Checklist ---------- */
-$('#ckCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+const extraCats=[];
+const ckey=c=>c.toLowerCase();
+function allCats(){
+ // Built-in categories, then any the group has created (A to Z), with Other last.
+ const seen=new Set(CATS.map(ckey)),custom=[];
+ for(const c of [...S.checklist.map(x=>x.cat),...extraCats])if(c&&!seen.has(ckey(c))){seen.add(ckey(c));custom.push(c)}
+ return [...CATS.filter(c=>c!=='Other'),...custom.sort((a,b)=>a.localeCompare(b)),'Other'];
+}
+function fillCats(pick){
+ const s=$('#ckCat'),want=pick||s.value,cs=allCats();
+ s.innerHTML=cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')+'<option value="__new">+ New category…</option>';
+ s.value=cs.find(c=>want&&ckey(c)===ckey(want))||cs[0];s.dataset.prev=s.value;
+}
+$('#ckCat').addEventListener('change',e=>{
+ const s=e.target;if(s.value!=='__new'){s.dataset.prev=s.value;return}
+ const n=(prompt('Name for the new category (e.g. Activities, Food, Car hire):')||'').trim().replace(/\s+/g,' ').slice(0,30);
+ if(!n){s.value=s.dataset.prev||allCats()[0];return}
+ if(!allCats().some(c=>ckey(c)===ckey(n)))extraCats.push(n);
+ fillCats(n);
+});
 function renderChecklist(){
+ fillCats();
  const xs=S.checklist,done=xs.filter(x=>x.done).length;
  $('#ckBig').textContent=xs.length?`${done} of ${xs.length} done`:'No items yet';
  $('#ckBar').style.width=xs.length?(done/xs.length*100)+'%':'0';
@@ -648,8 +668,8 @@ function renderChecklist(){
  if(!xs.length){box.innerHTML='<div class="panel emptyp"><h3>Nothing on the list yet</h3><p>Add your own items above, or start with a list of the usual things to sort out for a family trip to Marrakech.</p><button type="button" class="btn" id="seed">Add suggested items</button></div>';return}
  const mineName=(myName||'').toLowerCase();
  const vis=xs.filter(x=>ckFilter==='all'||(ckFilter==='open'&&!x.done)||(ckFilter==='done'&&x.done)||(ckFilter==='mine'&&mineName&&(x.who||'').toLowerCase()===mineName));
- const groups=CATS.map(c=>[c,vis.filter(x=>x.cat===c).sort((a,b)=>a.done-b.done||a.ts-b.ts)]).filter(g=>g[1].length);
- box.innerHTML=groups.length?`<div class="cats">${groups.map(([c,g])=>`<section class="cat"><h3>${c}<span>${g.filter(x=>x.done).length}/${g.length}</span></h3><ul>${g.map(x=>`<li class="ci${x.done?' done':''}"><label><input type="checkbox" data-ctog="${esc(x.id)}"${x.done?' checked':''}><span class="t">${esc(x.text)}</span></label><button type="button" class="pill${x.who?' set':''}" data-cwho="${esc(x.id)}" title="Change who's on it">${x.who?esc(x.who):'Assign'}</button><button type="button" class="link danger" data-cdel="${esc(x.id)}" aria-label="Delete “${esc(x.text)}”">✕</button></li>`).join('')}</ul></section>`).join('')}</div>`
+ const groups=allCats().map(c=>[c,vis.filter(x=>ckey(x.cat||'Other')===ckey(c)).sort((a,b)=>a.done-b.done||a.ts-b.ts)]).filter(g=>g[1].length);
+ box.innerHTML=groups.length?`<div class="cats">${groups.map(([c,g])=>`<section class="cat"><h3>${esc(c)}<span>${g.filter(x=>x.done).length}/${g.length}</span></h3><ul>${g.map(x=>`<li class="ci${x.done?' done':''}"><label><input type="checkbox" data-ctog="${esc(x.id)}"${x.done?' checked':''}><span class="t">${esc(x.text)}</span></label><button type="button" class="pill${x.who?' set':''}" data-cwho="${esc(x.id)}" title="Change who's on it">${x.who?esc(x.who):'Assign'}</button><button type="button" class="link danger" data-cdel="${esc(x.id)}" aria-label="Delete “${esc(x.text)}”">✕</button></li>`).join('')}</ul></section>`).join('')}</div>`
   :`<div class="panel emptyp"><p>${ckFilter==='mine'?(myName?`Nothing is assigned to ${esc(myName)} yet.`:'Add your name (top right) to see the items assigned to you.'):'Nothing matches this filter.'}</p></div>`;
 }
 $('#ckFilter').addEventListener('click',e=>{
