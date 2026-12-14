@@ -87,7 +87,15 @@ textarea.in{min-height:84px;resize:vertical}
 .meta{font-size:13px;color:var(--mute)}
 
 /* Overview */
-.hero{margin-top:24px;border-radius:24px;background:linear-gradient(135deg,#1d3fbb 0%,#17339a 55%,#0f2370 100%);color:#fff;padding:clamp(24px,5vw,48px);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.hero{margin-top:24px;border-radius:24px;background:#0f1d5c;color:#fff;padding:clamp(24px,5vw,48px);position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;min-height:420px}
+.hero .htext,.hero .count{position:relative;z-index:2}
+.hero .htext{text-shadow:0 1px 14px rgba(5,10,40,.45)}
+.hero .count{background:rgba(10,18,66,.62);border-color:rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero .count span{opacity:1}
+/* Koutoubia photo behind the text, with a blue fade from the left so the text stays readable */
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 35%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,66,.94) 0%,rgba(10,18,66,.78) 42%,rgba(10,18,66,.2) 75%,rgba(10,18,66,.05) 100%)}
 .hero .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--sun)}
 .hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0 12px;max-width:17ch}
 .hero p{margin:0;opacity:.88;max-width:56ch}
@@ -96,7 +104,7 @@ textarea.in{min-height:84px;resize:vertical}
 .count{position:relative;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:18px 26px}
 .count b{display:block;font:700 52px/1 Outfit,sans-serif}
 .count span{font-size:13px;opacity:.85}
-.hero svg.arch{position:absolute;right:-30px;top:-40px;width:340px;opacity:.12;pointer-events:none}
+@media(max-width:640px){.hero{min-height:0;padding-top:250px}.hero-photo{bottom:auto;height:360px}.hero-photo img{object-position:50% 25%}.hero-photo::after{background:linear-gradient(180deg,rgba(15,29,92,0) 0%,rgba(15,29,92,.15) 40%,rgba(15,29,92,.85) 70%,#0f1d5c 92%,#0f1d5c 100%)}}
 @media(max-width:640px){.hero{grid-template-columns:1fr}.count{justify-self:start;display:flex;gap:10px;align-items:baseline;padding:12px 18px}.count b{font-size:36px}}
 .stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:20px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
@@ -331,8 +339,8 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- Overview -->
 <section class="view" id="v-overview">
  <div class="hero">
-  <svg class="arch" viewBox="0 0 200 240" aria-hidden="true"><path d="M20 240V110C20 50 60 14 100 4c40 10 80 46 80 106v130" fill="none" stroke="#fff" stroke-width="10"/><path d="M50 240V120c0-40 22-66 50-76 28 10 50 36 50 76v120" fill="none" stroke="#f2a900" stroke-width="8"/><circle cx="100" cy="96" r="10" fill="#f2a900"/></svg>
-  <div>
+  <div class="hero-photo"><img src="/images/koutoubia.webp" alt="The Koutoubia Mosque in Marrakech at dusk" width="1200" height="800" fetchpriority="high"></div>
+  <div class="htext">
    <div class="eyebrow">Marrakech · Morocco</div>
    <h1>Our family trip to Marrakech</h1>
    <p>Everything for the trip in one place: pick the villa, plan each day, share important news and tick off what needs doing. Anything you add here is shared with everyone who has the link.</p>
