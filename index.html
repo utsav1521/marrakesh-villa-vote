@@ -46,14 +46,14 @@ button,input,textarea,select{font:inherit;color:inherit}
 .brand small{display:block;font-size:12px;color:var(--mute);margin-top:-1px}
 .tabs{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{padding:8px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600;font-size:14.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.tabs a{flex:none;padding:8px 14px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600;font-size:14.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .tabs a:hover{color:var(--ink);background:var(--soft)}
 .tabs a[aria-current=page]{color:var(--blue-ink);background:color-mix(in srgb,var(--blue) 12%,transparent)}
-.ct{font-size:11.5px;line-height:1;background:var(--sun);color:#1a1400;border-radius:99px;padding:3px 7px}
+.ct{flex:none;font-size:11.5px;line-height:1;background:var(--sun);color:#1a1400;border-radius:99px;padding:3px 7px}
 .me{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px 4px 4px;cursor:pointer;font-weight:600;font-size:14px;max-width:200px}
 .me span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Outfit,sans-serif;background:var(--mute);flex:none}
-@media(max-width:880px){.bar .wrap{flex-wrap:wrap;gap:6px 12px;padding-top:10px}.me{margin-left:auto}.tabs{order:3;flex-basis:100%;margin:0;padding-bottom:8px}}
+@media(max-width:880px){.bar .wrap{flex-wrap:wrap;gap:6px 12px;padding-top:10px}.me{margin-left:auto}.tabs{order:3;flex-basis:calc(100% + 40px);margin:0 -20px;padding:0 20px 8px;scroll-padding:0 20px}.tabs a{padding:8px 12px;font-size:14px}}
 
 #status{max-width:1180px;margin:16px auto 0;padding:0 20px}
 #status div{background:var(--sun);color:#1a1400;border-radius:12px;padding:12px 16px;font-size:15px}
@@ -626,6 +626,7 @@ function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
  if(v!==cur){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(cur)window.scrollTo(0,0);cur=v}
  $$('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const on=$('.tabs a[aria-current]'),row=$('.tabs');if(on&&row.scrollWidth>row.clientWidth){const r=on.getBoundingClientRect(),q=row.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+r.left-q.left-(q.width-r.width)/2,behavior:'smooth'})}
 }
 addEventListener('hashchange',route);
 
