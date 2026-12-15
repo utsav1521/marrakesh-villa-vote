@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marrakech 2027 · Trip hub</title>
-<meta name="description" content="Our shared planning hub for the Marrakech family trip, 27 March to 1 April 2027: vote on the villa, plan the itinerary day by day, post important updates and share the checklist.">
+<meta name="description" content="Our shared planning hub for the Marrakech family trip, 27 March to 1 April 2027: see our villa, plan the itinerary day by day, post important updates and share the checklist.">
 <meta name="theme-color" content="#1d3fbb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3fbb'/%3E%3Cpath d='M9 27V15c0-5 3-8.5 7-10 4 1.5 7 5 7 10v12' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='14' r='2.2' fill='%23f2a900'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,14 +134,10 @@ textarea.in{min-height:84px;resize:vertical}
 /* Villas */
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-.card.skip{opacity:.86}
-.card.pick{border:2px solid var(--blue)}
 .hd{display:flex;gap:12px;align-items:flex-start}
 .rk{flex:none;width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 18px Outfit,sans-serif}
-.skip .rk{background:var(--soft);color:var(--mute);font-size:12px}
 .hd h3{font-size:19px}
 .tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--blue-ink)}
-.skip .tag{color:var(--mute)}
 .price{margin-left:auto;text-align:right;font:700 20px Outfit,sans-serif;white-space:nowrap}
 .price small{display:block;font:400 12px Inter,sans-serif;color:var(--mute)}
 .vstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -169,6 +165,20 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .cl p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cf{display:flex;flex-direction:column;gap:8px}
 .cf .btn{align-self:flex-start}
+
+/* Booked villa */
+.booked{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--up) 14%,transparent);color:var(--up);font-weight:700;font-size:13px;border-radius:99px;padding:4px 12px;margin-bottom:8px}
+#list .chosen{grid-column:1/-1;border:2px solid var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 14%,transparent),var(--shadow)}
+#list .chosen .rk{display:none}
+#list .chosen .tag{color:var(--up)}
+@media(min-width:760px){#list .chosen .vstats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+#list .vb:disabled{opacity:1;cursor:default}
+.others-h{grid-column:1/-1;margin:18px 0 -4px;font-size:20px}
+.others-h small{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+#list .card.dim{opacity:.55;filter:grayscale(1);box-shadow:none;transition:opacity .2s,filter .2s}
+#list .card.dim:hover,#list .card.dim:focus-within{opacity:.9;filter:grayscale(.3)}
+#list .card.dim .rk{background:var(--soft);color:var(--mute);font-size:12px}
+#list .card.dim details{display:none}
 
 /* Itinerary */
 .days{display:grid;gap:16px}
@@ -323,7 +333,7 @@ footer strong{color:var(--ink);font-weight:600}
   </a>
   <nav class="tabs" aria-label="Trip sections">
    <a href="#overview" data-v="overview">Overview</a>
-   <a href="#villas" data-v="villas">Villa vote</a>
+   <a href="#villas" data-v="villas">Our villa</a>
    <a href="#itinerary" data-v="itinerary">Itinerary</a>
    <a href="#expenses" data-v="expenses">Expenses</a>
    <a href="#updates" data-v="updates">Updates <span class="ct" id="ctUpd" hidden></span></a>
@@ -343,14 +353,14 @@ footer strong{color:var(--ink);font-weight:600}
   <div class="htext">
    <div class="eyebrow">Marrakech · Morocco</div>
    <h1>Our family trip to Marrakech</h1>
-   <p>Everything for the trip in one place: pick the villa, plan each day, share important news and tick off what needs doing. Anything you add here is shared with everyone who has the link.</p>
+   <p>Everything for the trip in one place: see our villa, plan each day, share important news and tick off what needs doing. Anything you add here is shared with everyone who has the link.</p>
    <div class="pills"><span>27 Mar – 1 Apr 2027</span><span>5 nights</span><span>6 adults · 4 children · 1 infant</span></div>
   </div>
   <div class="count" id="countdown"><b>–</b><span>days to go</span></div>
  </div>
 
  <div class="stats4">
-  <a class="stat" href="#villas"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>Villa vote</span><span class="v" id="ovVilla">No votes yet</span><span class="s" id="ovVillaS">Seven villas on the shortlist</span></a>
+  <a class="stat" href="#villas"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>Our villa</span><span class="v" id="ovVilla">Amelkis Luxury Villa</span><span class="s" id="ovVillaS">Booked ✓ · 27 Mar – 1 Apr</span></a>
   <a class="stat" href="#itinerary"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Itinerary</span><span class="v" id="ovItin">0 plans</span><span class="s" id="ovItinS">Nothing planned yet</span></a>
   <a class="stat" href="#checklist"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Checklist</span><span class="v" id="ovChk">0 of 0 done</span><div class="prog"><i id="ovChkBar" style="width:0"></i></div></a>
   <a class="stat" href="#updates"><span class="k"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span>Updates</span><span class="v" id="ovUpd">0 updates</span><span class="s" id="ovUpdS">Nothing posted yet</span></a>
@@ -372,12 +382,7 @@ footer strong{color:var(--ink);font-weight:600}
 <!-- Villas -->
 <section class="view" id="v-villas" hidden>
  <div class="phead">
-  <div><h1>Villa vote</h1><p>Seven villas from our Airbnb wishlist. Give each a thumbs up or down and leave a comment. Prices are Airbnb totals for the stay; one vote per villa per device.</p></div>
-  <div class="seg" id="sort" role="group" aria-label="Sort villas">
-   <button type="button" data-s="rank" aria-pressed="true">Our ranking</button>
-   <button type="button" data-s="votes" aria-pressed="false">Most liked</button>
-   <button type="button" data-s="price" aria-pressed="false">Cheapest</button>
-  </div>
+  <div><span class="booked">✓ Booked</span><h1>Our villa: Amelkis Luxury Villa</h1><p>We chose villa n°2, on the golf course in Amelkis, 6.9 km from the Medina. Voting is closed; the other options stay here for reference. Prices are Airbnb totals for the stay.</p></div>
  </div>
  <div id="list"></div>
 </section>
@@ -572,7 +577,7 @@ let me=store.get('villaVoter');
 if(!/^[A-Za-z0-9-]{6,64}$/.test(me)){me=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();store.set('villaVoter',me)}
 let myName=store.get('villaName');
 const S={tally:{},mine:{},comments:[],itinerary:[],messages:[],checklist:[],members:[],expenses:[]};
-let busy=0,sort='rank',ckFilter='all';
+let busy=0,ckFilter='all';
 const sig={};const changed=(k,v)=>{const s=JSON.stringify(v);if(sig[k]===s)return false;sig[k]=s;return true};
 
 /* ---------- Status, name ---------- */
@@ -646,10 +651,6 @@ function renderOverview(){
  else if(now<=end){const n=Math.floor((now-start)/864e5)+1;cd.innerHTML=`<b>Day ${n}</b><span>we're in Marrakech!</span>`}
  else cd.innerHTML='<b>✓</b><span>trip complete</span>';
 
- const scored=V.map(v=>{const t=S.tally[v.id]||{u:0,d:0};return{v,t,s:t.u-t.d}}).filter(x=>x.t.u+x.t.d>0).sort((a,b)=>b.s-a.s||a.v.rank-b.v.rank);
- if(scored.length){const w=scored[0];$('#ovVilla').textContent=w.v.name;$('#ovVillaS').textContent=`Leading · net ${w.s>0?'+':''}${w.s} (${w.t.u} up, ${w.t.d} down)`}
- else{$('#ovVilla').textContent='No votes yet';$('#ovVillaS').textContent='Seven villas on the shortlist'}
-
  const it=S.itinerary,daysPlanned=new Set(it.map(x=>x.day)).size;
  $('#ovItin').textContent=plural(it.length,'plan');
  $('#ovItinS').textContent=it.length?`${daysPlanned} of ${DAYS.length} days have plans`:'Nothing planned yet';
@@ -679,8 +680,9 @@ function renderOverview(){
 
 /* ---------- Villas ---------- */
 const list=$('#list');
-list.innerHTML=V.map(v=>`<article class="card${v.rank>4?' skip':''}${v.rank===1?' pick':''}" id="c-${v.id}" data-id="${v.id}">
- <div class="hd"><div class="rk">${v.rank>4?'Skip':v.rank}</div><div><h3>${v.name}</h3><span class="tag">${v.tag}</span></div><div class="price">${eur(v.price)}<small>total</small></div></div>
+const CHOSEN='amelkis';
+list.innerHTML=V.map(v=>`<article class="card ${v.id===CHOSEN?'chosen':'dim'}" id="c-${v.id}" data-id="${v.id}">
+ <div class="hd"><div class="rk">${v.rank>4?'Skip':v.rank}</div><div><h3>${v.name}</h3><span class="tag">${v.id===CHOSEN?'✓ Our villa · best location':v.tag}</span></div><div class="price">${eur(v.price)}<small>total</small></div></div>
  <div class="vstats">
   <div><b>★ ${v.rating.toFixed(2)}</b><span>${v.reviews} reviews</span></div>
   <div><b>${v.km} km</b><span>to Medina</span></div>
@@ -693,8 +695,8 @@ list.innerHTML=V.map(v=>`<article class="card${v.rank>4?' skip':''}${v.rank===1?
  <p class="txt m">${v.notes}</p>
  <a class="ab" href="${v.url}" target="_blank" rel="noopener">See it on Airbnb ↗</a>
  <div class="votes">
-  <button type="button" class="vb up" data-v="1" aria-pressed="false" aria-label="Thumbs up">${ICON.up}<span class="n">0</span></button>
-  <button type="button" class="vb dn" data-v="-1" aria-pressed="false" aria-label="Thumbs down">${ICON.dn}<span class="n">0</span></button>
+  <button type="button" class="vb up" data-v="1" aria-pressed="false" disabled aria-label="Thumbs up">${ICON.up}<span class="n">0</span></button>
+  <button type="button" class="vb dn" data-v="-1" aria-pressed="false" disabled aria-label="Thumbs down">${ICON.dn}<span class="n">0</span></button>
   <span class="score"></span>
  </div>
  <details><summary>Comments (<span class="cc">0</span>)</summary>
@@ -702,6 +704,8 @@ list.innerHTML=V.map(v=>`<article class="card${v.rank>4?' skip':''}${v.rank===1?
   <form class="cf"><textarea class="in" name="msg" placeholder="What do you think?" maxlength="1000" required aria-label="Your comment"></textarea><button class="btn sm" type="submit">Post comment</button><span class="err" aria-live="polite"></span></form>
  </details>
 </article>`).join('');
+list.prepend($('#c-'+CHOSEN));
+$('#c-'+CHOSEN).insertAdjacentHTML('afterend','<h2 class="others-h">The other options we considered<small>Kept for reference. Voting is closed.</small></h2>');
 
 function renderVillas(){
  for(const v of V){
@@ -709,25 +713,16 @@ function renderVillas(){
   const [u,d]=$$('.vb',c);
   $('.n',u).textContent=t.u;$('.n',d).textContent=t.d;
   u.setAttribute('aria-pressed',S.mine[v.id]===1);d.setAttribute('aria-pressed',S.mine[v.id]===-1);
-  const s=t.u-t.d;$('.score',c).textContent=(t.u+t.d)?`Net ${s>0?'+':''}${s}`:'No votes yet';
+  const s=t.u-t.d;$('.score',c).textContent=(t.u+t.d)?`Net ${s>0?'+':''}${s} · voting closed`:'No votes · voting closed';
   const cs=S.comments.filter(x=>x.villa===v.id).sort((a,b)=>a.ts-b.ts);
   $('.cc',c).textContent=cs.length;
   $('.cl',c).innerHTML=cs.map(x=>`<li>${x.mine?`<button type="button" class="link danger" data-cdel="${esc(x.id)}">Delete</button>`:''}<span class="who">${esc(x.name||'Someone')}</span><span class="when">${ago(x.ts)}</span><p>${esc(x.text)}</p></li>`).join('');
  }
- if(sort==='votes')order();
 }
-function order(){
- const score=id=>{const t=S.tally[id]||{u:0,d:0};return t.u-t.d};
- [...V].sort(sort==='price'?(a,b)=>a.price-b.price:sort==='votes'?(a,b)=>score(b.id)-score(a.id)||a.rank-b.rank:(a,b)=>a.rank-b.rank).forEach(v=>list.append($('#c-'+v.id)));
-}
-$('#sort').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;sort=b.dataset.s;
- $$('#sort button').forEach(x=>x.setAttribute('aria-pressed',x===b));order();
-});
 list.addEventListener('click',async e=>{
  const vb=e.target.closest('.vb');
  if(vb){
-  if(busy)return;
+  if(busy||vb.disabled)return;
   const id=vb.closest('.card').dataset.id,n=+vb.dataset.v,was=S.mine[id],nv=was===n?0:n;
   const t=S.tally[id]=S.tally[id]||{u:0,d:0};if(was===1)t.u--;if(was===-1)t.d--;if(nv===1)t.u++;if(nv===-1)t.d++;
   S.mine={...S.mine};if(nv)S.mine[id]=nv;else delete S.mine[id];sig.votes='';renderVillas();renderOverview();
