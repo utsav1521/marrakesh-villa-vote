@@ -10,10 +10,12 @@ Sections (one page, switched with the tabs at the top):
 - **Expenses** – Splitwise-style cost sharing: members (people or families), expenses in € or MAD split equally, by shares or by exact amounts, balances, the fewest payments to settle up, and a Deleted list that anyone can restore from
 - **Updates** – important messages for the group; anyone can pin, only the author can delete
 - **Checklist** – shared to-dos by category, with who's on each one and a progress bar
+- **Game** – "Road to Marrakech", a running-and-jumping game; the best score is saved on each device only
 
 Files:
 
-- `index.html` – the whole front end
+- `index.html` – the whole front end, apart from the game
+- `game.js` – the game, loaded when the Game tab is first opened
 - `api/state.js` – Vercel function for villa votes and comments
 - `api/trip.js` – Vercel function for itinerary, updates, checklist, expense members and expenses
 

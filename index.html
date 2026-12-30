@@ -180,6 +180,18 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 #list .card.dim .rk{background:var(--soft);color:var(--mute);font-size:12px}
 #list .card.dim details{display:none}
 
+/* Game */
+.game{position:relative;height:420px;border-radius:var(--r);overflow:hidden;background:#bee0f0;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.game canvas{display:block;width:100%;height:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.game canvas:focus{outline:none}
+.game canvas:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.g-pause{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;padding:8px 16px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer;background:rgba(12,18,58,.66);color:#fff}
+.g-over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(12,18,58,.35)}
+.g-over>div{background:var(--card);border-radius:var(--r);padding:22px 24px;max-width:380px;text-align:center;box-shadow:0 12px 40px rgba(5,10,40,.35)}
+.g-over h2{font-size:24px}
+.g-over p{margin:8px 0 16px;color:var(--mute)}
+.g-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
 /* Itinerary */
 .days{display:grid;gap:16px}
 .day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
@@ -338,6 +350,7 @@ footer strong{color:var(--ink);font-weight:600}
    <a href="#expenses" data-v="expenses">Expenses</a>
    <a href="#updates" data-v="updates">Updates <span class="ct" id="ctUpd" hidden></span></a>
    <a href="#checklist" data-v="checklist">Checklist <span class="ct" id="ctChk" hidden></span></a>
+   <a href="#game" data-v="game">Game</a>
   </nav>
   <button type="button" class="me" id="meBtn" title="Change your name"><span class="av" id="meAv">?</span><span id="meName">Add your name</span></button>
  </div>
@@ -459,6 +472,17 @@ footer strong{color:var(--ink);font-weight:600}
   </div>
  </div>
 </section>
+<!-- Game (code in game.js) -->
+<section class="view" id="v-game" hidden>
+ <div class="phead"><div><h1>Road to Marrakech</h1><p>Run from Casablanca to Marrakech, jump over whatever is in the way and pick up oranges. Tap the game or press Space to jump, and again in the air to jump higher.</p></div></div>
+ <div class="game" id="game">
+  <canvas tabindex="0" role="img" aria-label="Running game: a traveller on the road to Marrakech. Press Space to jump."></canvas>
+  <button type="button" class="g-pause" hidden>Pause</button>
+  <div class="g-over"><div><h2>Ready to run?</h2><p>It’s 240 km to Marrakech and you have three hearts.</p><button type="button" class="btn">Start running</button></div></div>
+  <div class="g-live" aria-live="polite"></div>
+ </div>
+</section>
+
 </main>
 
 <footer><div class="wrap"><p>Created by <strong>Utsav Arora</strong></p><p>&copy; 2026 Utsav Arora. All rights reserved.</p></div></footer>
@@ -633,11 +657,19 @@ async function load(){
 const fail=msg=>e=>{status(msg);load()};
 
 /* ---------- Routing ---------- */
-const VIEWS=['overview','villas','itinerary','expenses','updates','checklist'];
+const VIEWS=['overview','villas','itinerary','expenses','updates','checklist','game'];
+let game=null;
+function openGame(){ // game.js is only fetched when someone opens the tab
+ if(game)return;game='loading';
+ const s=document.createElement('script');s.src='/game.js';
+ s.onload=()=>{game=window.RoadGame.mount($('#game'))};
+ s.onerror=()=>{game=null;s.remove();$('#game .g-over p').textContent='The game couldn’t load. Check your connection and open this tab again.'};
+ document.head.append(s);
+}
 let cur='';
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
- if(v!==cur){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(cur)window.scrollTo(0,0);cur=v}
+ if(v!==cur){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(cur)window.scrollTo(0,0);cur=v;if(v==='game')openGame();else if(game&&game.pause)game.pause()}
  $$('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const on=$('.tabs a[aria-current]'),row=$('.tabs');if(on&&row.scrollWidth>row.clientWidth){const r=on.getBoundingClientRect(),q=row.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+r.left-q.left-(q.width-r.width)/2,behavior:'smooth'})}
 }
