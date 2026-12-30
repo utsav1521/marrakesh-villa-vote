@@ -3,19 +3,28 @@
    Everything is drawn in code; there are no image or sound files. */
 (()=>{
 const TOTAL=26000;          // length of the run in game pixels
-const KM=240;               // what that stands for on the road from Casablanca
+const KM=2800;              // roughly the distance by road from Belgium
+const ROAD_PTS=240;         // points for covering the whole distance
+// Countries on the way, by share of the run. Stretched so each one gets a fair turn, not to scale.
+const LANDS=[['Belgium',0],['France',.2],['Spain',.4],['Morocco',.65]];
+const landAt=p=>LANDS.reduce((n,l,i)=>p>=l[1]?i:n,0);
 const GRAV=2200,JUMP=820,JUMP2=700;
 const HEARTS=3,ORANGE_PTS=5,HEART_PTS=50;
 const TAU=Math.PI*2;
-// Every hurdle is low enough to clear with one jump. from = share of the road after which it appears.
+// Every hurdle is low enough to clear with one jump. from/to = the part of the road where it appears.
 const HURDLES=[
- {t:'pots',w:38,h:40,from:0},
- {t:'cactus',w:36,h:46,from:0},
- {t:'rugs',w:58,h:38,from:.12},
- {t:'cart',w:62,h:46,from:.28},
- {t:'camel',w:96,h:48,from:.42}
+ {t:'frites',w:36,h:46,from:0,to:.25},
+ {t:'bale',w:46,h:42,from:0,to:.6},
+ {t:'barrel',w:56,h:38,from:.18,to:.6},
+ {t:'cart',w:62,h:46,from:.38,to:1},
+ {t:'cactus',w:36,h:46,from:.42,to:1},
+ {t:'pots',w:38,h:40,from:.62,to:1},
+ {t:'rugs',w:58,h:38,from:.65,to:1},
+ {t:'camel',w:96,h:48,from:.65,to:1}
 ];
 const lerp=(a,b,t)=>a+(b-a)*t;
+const ramp=(p,a,b)=>{const t=Math.max(0,Math.min(1,(p-a)/(b-a)));return t*t*(3-2*t)};
+const km=p=>Math.ceil(KM*(1-p)).toLocaleString('en');
 const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`;
 const hash=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -32,7 +41,7 @@ function mount(root){
  function reset(){
   dist=0;y=0;vy=0;jumps=0;phase=0;hearts=HEARTS;oranges=0;safe=0;items=[];nextAt=900;clock=0;buffer=0;puffs=[];celebrate=0;
  }
- const score=()=>Math.floor(dist/TOTAL*KM)+oranges*ORANGE_PTS+(state==='won'?hearts*HEART_PTS:0);
+ const score=()=>Math.floor(dist/TOTAL*ROAD_PTS)+oranges*ORANGE_PTS+(state==='won'?hearts*HEART_PTS:0);
  const progress=()=>Math.min(1,dist/TOTAL);
  // Narrow screens show less road ahead, so the top speed is lower there.
  const speed=()=>lerp(290,Math.min(500,(W-PX)/.95),progress());
@@ -49,8 +58,7 @@ function mount(root){
  function finish(won){
   state=won?'won':'over';
   const s=score(),record=s>best;if(record){best=s;store.set('runBest',s)}
-  const km=Math.ceil(KM*(1-progress()));
-  const text=(won?`You made it with ${hearts} ${hearts===1?'heart':'hearts'} left and ${oranges} ${oranges===1?'orange':'oranges'}.`:`Only ${km} km to go. You picked up ${oranges} ${oranges===1?'orange':'oranges'}.`)
+  const text=(won?`You made it with ${hearts} ${hearts===1?'heart':'hearts'} left and ${oranges} ${oranges===1?'orange':'oranges'}.`:`${km(progress())} km still to go. You picked up ${oranges} ${oranges===1?'orange':'oranges'}.`)
    +` Score ${s}${record?', your best yet!':`. Your best is ${best}.`}`;
   // A short lock stops a last frantic tap from starting the next run straight away.
   lockUntil=performance.now()+700;btn.disabled=true;
@@ -67,7 +75,7 @@ function mount(root){
 
  function spawn(){
   const p=progress(),v=speed();
-  const kinds=HURDLES.filter(h=>p>=h.from),h=kinds[Math.floor(Math.random()*kinds.length)];
+  const kinds=HURDLES.filter(h=>p>=h.from&&p<=h.to),h=kinds[Math.floor(Math.random()*kinds.length)];
   const x=nextAt;
   items.push({...h,x});
   const roll=Math.random();
@@ -128,13 +136,15 @@ function mount(root){
   c.fillStyle='rgba(255,240,190,.28)';disc(sx,sy,52);c.fillStyle=mix([255,244,200],[255,214,120],p);disc(sx,sy,32);
  }
  function mountains(p){
+  const grow=lerp(.2,1,ramp(p,.3,.75)),snow=ramp(p,.5,.75);
   const step=170,off=dist*.06,first=Math.floor(off/step)-1;
   for(let i=first;i*step-off<W+step;i++){
-   const x=i*step-off,h=90+hash(i)*80,w=170+hash(i+50)*60,top=G-40-h;
-   c.fillStyle=mix([126,146,186],[92,70,128],p);poly(x-w,G,x,top,x+w,G);
+   const x=i*step-off,h=(90+hash(i)*80)*grow,w=170+hash(i+50)*60,top=G-40-h;
+   c.fillStyle=mix([138,170,178],[92,70,128],p);poly(x-w,G,x,top,x+w,G);
+   if(!snow)continue;c.globalAlpha=snow;
    // Snow on the Atlas peaks
    const s=.26,sw=w*s,sh=(h+40)*s;
-   c.fillStyle=mix([246,250,255],[255,214,196],p);poly(x,top,x+sw,top+sh,x+sw*.4,top+sh*.75,x,top+sh*1.15,x-sw*.45,top+sh*.75,x-sw,top+sh);
+   c.fillStyle=mix([246,250,255],[255,214,196],p);poly(x,top,x+sw,top+sh,x+sw*.4,top+sh*.75,x,top+sh*1.15,x-sw*.45,top+sh*.75,x-sw,top+sh);c.globalAlpha=1;
   }
  }
  function palm(x,b,s){
@@ -142,16 +152,37 @@ function mount(root){
   c.lineWidth=5*s;c.strokeStyle='#3e7a4a';
   for(const [dx,dy] of [[-34,4],[-28,-16],[-8,-26],[18,-24],[34,-8],[34,12]]){c.beginPath();c.moveTo(x+3*s,b-64*s);c.quadraticCurveTo(x+dx*.6*s,b-(64-dy*.9+16)*s,x+dx*s,b-(64-dy-8)*s);c.stroke()}
  }
+ function tree(x,b,s,land){
+  line(6*s,'#6b4a2f',x,b,x,b-30*s);
+  if(land===1){c.fillStyle='#3f7d46';oval(x,b-52*s,11*s,38*s);c.fillStyle='rgba(255,255,255,.12)';oval(x-3*s,b-58*s,4*s,24*s)}
+  else{c.fillStyle=land?'#7d9160':'#4b8f4a';disc(x-13*s,b-40*s,14*s);disc(x+13*s,b-40*s,14*s);disc(x,b-54*s,16*s)}
+ }
+ function house(x,land,i){
+  const w=land?66+hash(i+7)*24:44,h=land?36:52+hash(i+8)*14,t=G-h;
+  if(!land)for(let k=0;k<2;k++){ // Flemish brick houses with stepped gables
+   const a=x+k*48,q=t+k*9;
+   c.fillStyle=k?'#d9b26a':'#a8483a';c.fillRect(a,q,w,G-q);for(let n=1;n<4;n++)c.fillRect(a+n*6,q-n*8,w-n*12,9);
+   c.fillStyle='#fff6df';for(const [u,v] of [[9,10],[26,10],[26,30]])c.fillRect(a+u,q+v,9,12);
+   c.fillStyle='#3a2a2a';c.fillRect(a+9,G-20,11,20);
+  }else{ // French farmhouse with a slate roof, or a white Spanish one with red tiles
+   c.fillStyle=land===1?'#ecdcb8':'#faf5ea';c.fillRect(x,t,w,h);
+   c.fillStyle=land===1?'#5d6b80':'#c4603a';if(land===1)poly(x-6,t,x+10,t-22,x+w-10,t-22,x+w+6,t);else poly(x-5,t,x+w/2,t-15,x+w+5,t);
+   c.fillStyle=land===1?'#7391b5':'#3d6fa5';c.fillRect(x+w-24,t+9,10,12);c.fillRect(x+30,t+9,10,12);box(x+10,G-22,12,22,land===1?0:[6,6,0,0]);
+  }
+ }
  function hills(p){
   const off=dist*.28;
-  c.fillStyle=mix([222,176,120],[158,86,74],p);
+  const dry=ramp(p,.25,.6);
+  c.fillStyle=`rgb(${[0,1,2].map(i=>Math.round(lerp([122,172,92][i],lerp([222,176,120][i],[158,86,74][i],p),dry))).join(',')})`;
   c.beginPath();c.moveTo(0,G);
   for(let x=0;x<=W+12;x+=12){const u=x+off;c.lineTo(x,G-34-Math.sin(u*.006)*14-Math.sin(u*.0137)*8)}
   c.lineTo(W+12,G);c.fill();
   const step=210,first=Math.floor(off/step)-1;
   for(let i=first;i*step-off<W+100;i++){
    const x=i*step-off+hash(i+9)*90;
-   if(hash(i+3)<.55)palm(x,G,.8+hash(i+5)*.35);
+   const land=landAt((i*step-W*.5)/(TOTAL*.28)),plant=hash(i+3)<.5,size=.8+hash(i+5)*.35;
+   if(land<3){if(plant)tree(x,G,size,land);else house(x,land,i)}
+   else if(plant)palm(x,G,size);
    else{ // flat-roofed village house
     const w=62+hash(i+7)*34,h=34+hash(i+8)*22;
     c.fillStyle=mix([206,128,88],[142,72,66],p);c.fillRect(x,G-h,w,h);c.fillRect(x+w*.58,G-h-18,w*.32,18);
@@ -160,8 +191,9 @@ function mount(root){
   }
  }
  function road(p){
-  c.fillStyle=mix([196,108,66],[132,62,56],p);c.fillRect(0,G,W,H-G);
-  c.fillStyle=mix([224,150,96],[172,92,70],p);c.fillRect(0,G,W,9);
+  const red=ramp(p,.35,.7);
+  c.fillStyle=mix([134,128,126],[142,68,56],red);c.fillRect(0,G,W,H-G);
+  c.fillStyle=mix([176,170,160],[186,106,76],red);c.fillRect(0,G,W,9);
   c.fillStyle='rgba(60,20,15,.2)';
   const step=64,first=Math.floor(dist/step)-2;
   for(let i=first;i*step-dist<W;i++){const x=i*step-dist+hash(i)*50;box(x,G+20+hash(i+20)*(H-G-32),8+hash(i+30)*20,3,2)}
@@ -185,6 +217,19 @@ function mount(root){
  }
 
  const draws={
+  frites(){ // a giant paper cone of fries
+   for(let i=0;i<7;i++){c.save();c.translate(6+i*4,-24);c.rotate((i-3)*.09);c.fillStyle=i%2?'#f7c948':'#eab02c';box(-2.5,-16-hash(i)*8,5,24,1);c.restore()}
+   c.fillStyle='#fff';poly(2,-28,34,-28,25,0,11,0);c.fillStyle='#c62f2f';poly(4.5,-20,31.5,-20,29,-11,7,-11);
+  },
+  bale(){
+   c.fillStyle='#d9ae4e';disc(23,-21,21);c.lineWidth=2;c.strokeStyle='#a87f2e';
+   for(const r of [16,11,6]){c.beginPath();c.arc(23,-21,r,.4,5.8);c.stroke()}
+   line(2,'#d9ae4e',3,-3,-2,-7);line(2,'#d9ae4e',42,-3,48,-6);
+  },
+  barrel(){
+   c.fillStyle='#8a5a34';box(2,-36,52,36,13);c.fillStyle='#a26d42';box(6,-29,44,8,4);
+   c.fillStyle='#4b4f5c';c.fillRect(12,-36,4,36);c.fillRect(40,-36,4,36);c.fillStyle='#3a2414';disc(28,-18,3);
+  },
   pots(){
    for(const [x,s,col] of [[11,1,'#b4532f'],[28,.82,'#cf7a45']]){
     c.fillStyle=col;oval(x,-15*s,11*s,15*s);box(x-5*s,-38*s,10*s,14*s);box(x-8*s,-41*s,16*s,5*s,2);
@@ -252,20 +297,26 @@ function mount(root){
   c.fillStyle='#f28c1b';disc(W-70,28,8);
   c.fillStyle='#fff';c.textBaseline='middle';c.font='600 16px Outfit,system-ui,sans-serif';c.textAlign='left';c.fillText(oranges,W-54,29);
   c.font='600 14px Outfit,system-ui,sans-serif';
-  const label=p>=1?'Marrakech!':`${Math.ceil(KM*(1-p))} km to Marrakech`;
+  const label=p>=1?'Marrakech!':`${km(p)} km to Marrakech`;
   c.fillText(label,bx+16,by+17);
-  const lx=bx+162,lw=bw-162-22;
+  const lx=bx+176,lw=bw-176-22;
   c.fillStyle='rgba(255,255,255,.3)';box(lx,by+13,lw,6,3);c.fillStyle='#f2a900';box(lx,by+13,Math.max(6,lw*p),6,3);c.fillStyle='#fff';disc(lx+lw*p,by+16,6);
+ }
+ function signpost(p){ // which country we are in
+  const name=LANDS[landAt(p)][0];
+  c.font='600 14px Outfit,system-ui,sans-serif';c.textAlign='left';c.textBaseline='middle';
+  c.fillStyle='rgba(12,18,58,.66)';box(12,H-42,c.measureText(name).width+28,30,15);c.fillStyle='#fff';c.fillText(name,26,H-26);
  }
  function draw(){
   const p=progress();
-  c.setTransform(scale,0,0,scale,0,0);
+  c.setTransform(scale,0,0,scale,0,0);c.globalAlpha=1;
   sky(p);mountains(p);hills(p);city(p);road(p);
   for(const it of items){if(it.got)continue;c.save();c.translate(it.x-dist+PX,G+3);if(it.hit)c.globalAlpha=.55;draws[it.t](it);c.restore()}
   for(const q of puffs){c.fillStyle=`rgba(240,205,165,${q.a*.7})`;disc(q.x-dist+PX,G-q.y,q.r)}
   c.fillStyle='rgba(50,15,15,.22)';oval(PX,G+5,Math.max(8,18-y*.06),3.5);
   runner();
   if(state!=='ready')hud(p);
+  signpost(p);
  }
 
  function resize(){

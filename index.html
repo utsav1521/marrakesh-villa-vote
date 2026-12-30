@@ -474,11 +474,11 @@ footer strong{color:var(--ink);font-weight:600}
 </section>
 <!-- Game (code in game.js) -->
 <section class="view" id="v-game" hidden>
- <div class="phead"><div><h1>Road to Marrakech</h1><p>Run from Casablanca to Marrakech, jump over whatever is in the way and pick up oranges. Tap the game or press Space to jump, and again in the air to jump higher.</p></div></div>
+ <div class="phead"><div><h1>Road to Marrakech</h1><p>Run all the way from Belgium to Marrakech, jump over whatever is in the way and pick up oranges. Tap the game or press Space to jump, and again in the air to jump higher.</p></div></div>
  <div class="game" id="game">
   <canvas tabindex="0" role="img" aria-label="Running game: a traveller on the road to Marrakech. Press Space to jump."></canvas>
   <button type="button" class="g-pause" hidden>Pause</button>
-  <div class="g-over"><div><h2>Ready to run?</h2><p>It’s 240 km to Marrakech and you have three hearts.</p><button type="button" class="btn">Start running</button></div></div>
+  <div class="g-over"><div><h2>Ready to run?</h2><p>It’s 2,800 km from Belgium to Marrakech and you have three hearts.</p><button type="button" class="btn">Start running</button></div></div>
   <div class="g-live" aria-live="polite"></div>
  </div>
 </section>
@@ -671,9 +671,13 @@ function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
  if(v!==cur){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);if(cur)window.scrollTo(0,0);cur=v;if(v==='game')openGame();else if(game&&game.pause)game.pause()}
  $$('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ showTab();
+}
+function showTab(){
  const on=$('.tabs a[aria-current]'),row=$('.tabs');if(on&&row.scrollWidth>row.clientWidth){const r=on.getBoundingClientRect(),q=row.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+r.left-q.left-(q.width-r.width)/2,behavior:'smooth'})}
 }
 addEventListener('hashchange',route);
+new ResizeObserver(showTab).observe($('#ctUpd'));new ResizeObserver(showTab).observe($('#ctChk')); // badges appear after loading and widen the row
 
 /* ---------- Overview ---------- */
 function renderOverview(){
